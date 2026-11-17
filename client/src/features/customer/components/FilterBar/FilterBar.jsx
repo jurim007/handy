@@ -29,7 +29,7 @@ const FilterBar = ({
                 icon={CircleEuro}
                 options={[
                     {value: 'asc', label: 'Çmimi: nga më i ulëti'},
-                    {value: 'dsc', label: 'Çmimi: nga më i larti'},
+                    {value: 'desc', label: 'Çmimi: nga më i larti'},
                 ]}
                 value={sortOrder}
                 onChange={(e) => onSortChange(e.target.value)}
