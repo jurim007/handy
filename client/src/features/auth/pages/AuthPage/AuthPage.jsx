@@ -1,54 +1,64 @@
 // features/auth/pages/AuthPage/AuthPage.jsx
-import "./AuthPage.css";
+import './AuthPage.css';
 
-import HandyLogo from "../../../../assets/logo/handy-logo.png";
+import HandyLogo from '../../../../assets/logo/handy-logo.png';
 
-import {useState} from "react";
-import {useNavigate} from "react-router-dom";
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
-import PageBackground from "../../../../components/layout/PageBackground/PageBackground";
-import Button from "../../../../components/ui/Button/Button";
-import Input from "../../../../components/ui/Input/Input";
-import Label from "../../../../components/ui/Label/Label";
-import Dropdown from "../../../../components/ui/Dropdown/Dropdown.jsx";
-import WorkdaysPicker from "../../../../components/ui/WorkdaysPicker/WorkdaysPicker";
+import PageBackground from '../../../../components/layout/PageBackground/PageBackground';
+import Button from '../../../../components/ui/Button/Button';
+import Input from '../../../../components/ui/Input/Input';
+import Label from '../../../../components/ui/Label/Label';
+import Dropdown from '../../../../components/ui/Dropdown/Dropdown.jsx';
+import WorkdaysPicker from '../../../../components/ui/WorkdaysPicker/WorkdaysPicker';
 
-import {HOURS} from "../../../../constants/hours";
-import {CATEGORIES} from "../../../../constants/categories";
+import { HOURS } from '../../../../constants/hours';
+import { CATEGORIES } from '../../../../constants/categories';
 
-import {ArrowRight, CircleEuro, Clock, ListSortDescending, Lock, MapPin, Phone, User, UserRound,} from "lucide-react";
+import {
+    ArrowRight,
+    CircleEuro,
+    Clock,
+    ListSortDescending,
+    Lock,
+    MapPin,
+    Phone,
+    User,
+    UserRound,
+} from 'lucide-react';
 
-const AuthPage = ({role}) => {
-    const [mode, setMode] = useState("login");
-    const [phone, setPhone] = useState("");
-    const [name, setName] = useState("");
-    const [address, setAddress] = useState("");
-    const [category, setCategory] = useState("");
-    const [price, setPrice] = useState("");
+const AuthPage = ({ role }) => {
+    const [mode, setMode] = useState('login');
+    const [phone, setPhone] = useState('');
+    const [name, setName] = useState('');
+    const [address, setAddress] = useState('');
+    const [category, setCategory] = useState('');
+    const [price, setPrice] = useState('');
     const [workdays, setWorkdays] = useState([]);
-    const [startTime, setStartTime] = useState("");
-    const [endTime, setEndTime] = useState("");
-    const [password, setPassword] = useState("");
+    const [startTime, setStartTime] = useState('');
+    const [endTime, setEndTime] = useState('');
+    const [password, setPassword] = useState('');
 
     const navigate = useNavigate();
 
-    const roleName = role === "customer" ? "klient" : "ofrues";
+    const roleName = role === 'customer' ? 'klient' : 'ofrues';
 
     const handleSubmit = (e) => {
         e.preventDefault();
 
         // 1. workdays check (the browser can't check chips)
-        if (mode === "register" && role === "provider" && workdays.length === 0) {
-            alert("Zgjidh të paktën një ditë pune");
+        if (mode === 'register' && role === 'provider' && workdays.length === 0) {
+            alert('Zgjidh të paktën një ditë pune');
             return;
         }
 
         // 2. build `data` for the current case
         let data;
-        if (mode === "login") {
-            data = {phone, password};
-        } else if (role === "customer") {
-            data = {phone, password, name, address};
+        if (mode === 'login') {
+            data = { phone, password };
+        } else if (role === 'customer') {
+            data = { phone, password, name, address };
         } else {
             data = {
                 phone,
@@ -65,32 +75,28 @@ const AuthPage = ({role}) => {
         // 3. for now, just look at it
         console.log(data);
 
-        if (role === "customer") {
-            navigate("/customer/dashboard");
+        if (role === 'customer') {
+            navigate('/customer/dashboard');
         }
     };
 
     return (
         <div className="auth-page flex flex-col items-center justify-center">
-            <PageBackground/>
+            <PageBackground />
 
             <div className="relative z-10 w-full md:max-w-xl lg:max-w-2xl px-4 py-6 flex flex-col items-center gap-3">
-                <img
-                    className="h-28 md:h-35 lg:h-50"
-                    src={HandyLogo}
-                    alt="Handy Logo"
-                />
+                <img className="h-28 md:h-35 lg:h-36" src={HandyLogo} alt="Handy Logo" />
 
                 <form
                     onSubmit={handleSubmit}
-                    className="w-full bg-white rounded-2xl shadow-[0_0_20px_rgba(255,122,26,0.15)] p-4 md:p-6 flex flex-col gap-4"
+                    className="w-full bg-white rounded-2xl shadow-[0_0_20px_rgba(255,122,26,0.15)] p-4 md:p-8 flex flex-col gap-4 md:gap-5"
                 >
                     <div className="flex w-full rounded-full bg-orange-500/10">
                         <button
                             type="button"
-                            onClick={() => setMode("login")}
-                            className={`flex-1 rounded-full py-2 text-sm font-medium transition-colors ${
-                                mode === "login" ? "bg-orange-500 text-white" : "text-gray-700"
+                            onClick={() => setMode('login')}
+                            className={`flex-1 rounded-full py-2 md:py-2.5 text-sm md:text-base font-medium transition-colors ${
+                                mode === 'login' ? 'bg-orange-500 text-white' : 'text-gray-700'
                             }`}
                         >
                             Hyr
@@ -98,34 +104,29 @@ const AuthPage = ({role}) => {
 
                         <button
                             type="button"
-                            onClick={() => setMode("register")}
-                            className={`flex-1 rounded-full py-2 text-sm font-medium transition-colors ${
-                                mode === "register"
-                                    ? "bg-orange-500 text-white"
-                                    : "text-gray-700"
+                            onClick={() => setMode('register')}
+                            className={`flex-1 rounded-full py-2 md:py-2.5 text-sm md:text-base font-medium transition-colors ${
+                                mode === 'register' ? 'bg-orange-500 text-white' : 'text-gray-700'
                             }`}
                         >
                             Regjistrohu
                         </button>
                     </div>
 
-                    <div
-                        className="flex items-center gap-2 w-fit mx-auto rounded-full px-3 py-2 text-orange-400 bg-orange-400/10">
-                        <UserRound size="20" color="#FB923C"/>
-                        <p className="text-sm font-medium">
-                            {role === "customer" ? "Klient" : "Ofrues shërbimi"}
+                    <div className="flex items-center gap-2 w-fit mx-auto rounded-full px-3 py-2 text-orange-400 bg-orange-400/10">
+                        <UserRound size="20" color="#FB923C" />
+                        <p className="text-sm md:text-base font-medium">
+                            {role === 'customer' ? 'Klient' : 'Ofrues shërbimi'}
                         </p>
                     </div>
 
                     <div className="text-center">
-                        <h1 className="text-3xl font-extrabold">
-                            {mode === "login"
-                                ? "Mirë se vini"
-                                : `Krijo llogari si ${roleName}`}
+                        <h1 className="text-3xl md:text-4xl font-extrabold">
+                            {mode === 'login' ? 'Mirë se vini' : `Krijo llogari si ${roleName}`}
                         </h1>
-                        <p className="text-base md:text-md lg:text-xl text-gray-500">
-                            {mode === "login"
-                                ? "Hyni për të vazhduar"
+                        <p className="text-base md:text-lg lg:text-xl text-gray-500">
+                            {mode === 'login'
+                                ? 'Hyni për të vazhduar'
                                 : `Plotëso të dhënat për të vazhduar`}
                         </p>
                     </div>
@@ -141,7 +142,7 @@ const AuthPage = ({role}) => {
                     />
 
                     {/* Devide into mode and roles */}
-                    {mode === "register" && (
+                    {mode === 'register' && (
                         <>
                             <Input
                                 label="Emri i plotë"
@@ -152,7 +153,7 @@ const AuthPage = ({role}) => {
                                 required
                             />
 
-                            {role === "customer" && (
+                            {role === 'customer' && (
                                 <Input
                                     label="Adresa"
                                     icon={MapPin}
@@ -163,7 +164,7 @@ const AuthPage = ({role}) => {
                                 />
                             )}
 
-                            {role === "provider" && (
+                            {role === 'provider' && (
                                 <>
                                     <Dropdown
                                         label="Kategoria"
@@ -229,7 +230,7 @@ const AuthPage = ({role}) => {
                     />
 
                     <Button type="submit" className="relative">
-                        {mode === "login" ? "Hyr" : "Regjistrohu"}
+                        {mode === 'login' ? 'Hyr' : 'Regjistrohu'}
                         <ArrowRight
                             size={20}
                             className="absolute right-4 top-1/2 -translate-y-1/2"
