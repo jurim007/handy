@@ -29,7 +29,7 @@ function Dropdown({
                     value={value}
                     onChange={onChange}
                     required={required}
-                    className={`w-full border border-gray-300 rounded-full px-3 py-2 pl-10 text-sm focus:outline-none focus:border-orange-400 ${
+                    className={`w-full bg-white border border-gray-200 rounded-full px-3 py-2 pl-10 text-sm focus:outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-400/20 ${
                         value === "" ? "text-gray-400" : "text-gray-900"
                     }`}
                 >

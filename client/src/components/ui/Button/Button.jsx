@@ -13,7 +13,7 @@ function Button({
 
     const variants = {
         primary: "font-medium bg-orange-500 text-white hover:bg-orange-600",
-        soft: "font-bold bg-orange-400/15 text-orange-400 font-bold hover:bg-orange-400/25",
+        soft: "font-bold bg-orange-500/10 text-orange-600 hover:bg-orange-500/20",
         outline:
             "font-medium bg-transparent text-orange-500 border border-orange-500 hover:bg-orange-50",
     };
