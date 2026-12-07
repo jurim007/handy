@@ -16,7 +16,7 @@ const FilterBar = ({
                        onClear,
                    }) => {
     return (
-        <div className="bg-white rounded-2xl p-4 my-4 grid grid-cols-1 gap-3 md:grid-cols-5">
+        <div className="my-6 grid grid-cols-2 gap-2 rounded-2xl bg-white p-3 shadow-sm sm:gap-3 sm:p-4 lg:grid-cols-5 md:my-8">
             <Dropdown
                 icon={ListSortDescending}
                 options={CATEGORIES.map((c) => ({value: c.id, label: c.name}))}
@@ -64,7 +64,13 @@ const FilterBar = ({
                 placeholder="Të gjitha ditët"
             />
 
-            <Button onClick={onClear}>Pastro filtrat</Button>
+            <Button
+                variant="outline"
+                onClick={onClear}
+                className="col-span-2 rounded-full text-sm lg:col-span-1"
+            >
+                Pastro filtrat
+            </Button>
         </div>
     );
 };
