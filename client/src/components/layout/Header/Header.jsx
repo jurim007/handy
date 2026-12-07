@@ -11,12 +11,12 @@ const Header = ({ navItems }) => {
 
   return (
     <div>
-      <header className="relative z-30 w-full py-10 px-15">
-        <div className="flex items-center justify-center md:justify-between md:bg-white md:h-25 md:rounded-2xl">
+      <header className="relative z-30 mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 md:py-8 lg:px-10">
+        <div className="flex items-center justify-center md:h-20 md:justify-between md:rounded-2xl md:bg-white md:shadow-sm">
           <Link to="/customer/dashboard">
-            <img className="h-20 md:hidden" src={HandyLogo} alt="Full Logo" />
+            <img className="h-16 md:hidden" src={HandyLogo} alt="Full Logo" />
 
-            <div className="flex items-center gap-1 ml-6">
+            <div className="hidden md:flex items-center gap-1 ml-6">
               <img
                 className="h-13 hidden md:block"
                 src={HandyIcon}
