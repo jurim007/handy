@@ -3,7 +3,7 @@ import { NavLink } from "react-router-dom";
 
 const BottomNav = ({ navItems }) => {
   return (
-    <nav className="flex fixed bottom-0 inset-x-0 z-30 md:hidden bg-white border-t border-gray-200 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+    <nav className="flex fixed bottom-0 inset-x-0 z-30 pb-[env(safe-area-inset-bottom)] md:hidden bg-white border-t border-gray-200 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
       {navItems.map(({ to, shortLabel, icon: Icon }) => (
         <NavLink
           key={to}
