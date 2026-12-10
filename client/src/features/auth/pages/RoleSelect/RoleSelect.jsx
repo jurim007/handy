@@ -49,15 +49,15 @@ const RoleSelect = () => {
                 <section className="flex flex-col items-center xl:flex-row justify-center gap-6 md:gap-8 xl:gap-10">
                     <Link
                         to="/customer/login"
-                        className="group role-card relative cursor-pointer w-full md:max-w-130 lg:max-w-170 xl:max-w-130 flex items-center rounded-2xl bg-orange-500/15 shadow-[0_0_20px_rgba(255,122,26,0.15)] overflow-hidden"
+                        className="group role-card relative cursor-pointer w-full md:max-w-130 lg:max-w-170 xl:max-w-130 flex items-center rounded-2xl border border-orange-200 bg-[#fde3cf] shadow-[0_8px_24px_rgba(255,122,26,0.15)] transition-shadow hover:shadow-[0_10px_28px_rgba(255,122,26,0.25)] overflow-hidden"
                     >
                         <img
-                            className="w-45 h-45 md:w-50 md:h-50 lg:w-60 lg:h-60 object-contain shrink-0"
+                            className="w-36 h-36 sm:w-45 sm:h-45 md:w-50 md:h-50 lg:w-60 lg:h-60 object-contain shrink-0"
                             src={Customer}
                             alt="Customer"
                         />
                         <div className="flex-1 min-w-0 p-3 md:p-4 lg:p-6 pl-0 pr-14 md:pr-16">
-                            <h2 className="text-2xl md:text-3xl lg:text-4xl xl:text-3xl font-bold mb-1 md:mb-2">
+                            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-3xl font-bold mb-1 md:mb-2">
                                 Jam klient
                             </h2>
                             <p className="text-sm md:text-lg lg:text-xl xl:text-base text-gray-600">
@@ -69,15 +69,15 @@ const RoleSelect = () => {
 
                     <Link
                         to="/provider/login"
-                        className="group role-card relative cursor-pointer w-full md:max-w-130 lg:max-w-170 xl:max-w-130 flex items-center rounded-2xl bg-blue-200/30 shadow-[0_0_20px_rgba(144,213,255,0.28)] overflow-hidden"
+                        className="group role-card relative cursor-pointer w-full md:max-w-130 lg:max-w-170 xl:max-w-130 flex items-center rounded-2xl border border-blue-100 bg-[#eaf0f8] shadow-[0_8px_24px_rgba(30,42,56,0.08)] transition-shadow hover:shadow-[0_10px_28px_rgba(30,42,56,0.14)] overflow-hidden"
                     >
                         <img
-                            className="w-45 h-45 md:w-50 md:h-50 lg:w-60 lg:h-60 object-contain shrink-0"
+                            className="w-36 h-36 sm:w-45 sm:h-45 md:w-50 md:h-50 lg:w-60 lg:h-60 object-contain shrink-0"
                             src={Provider}
                             alt="Provider"
                         />
                         <div className="flex-1 min-w-0 p-3 md:p-4 lg:p-6 pl-0 pr-14 md:pr-16">
-                            <h2 className="text-2xl md:text-3xl lg:text-4xl xl:text-3xl font-bold mb-1 md:mb-2">
+                            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-3xl font-bold mb-1 md:mb-2">
                                 Jam ofrues shërbimi
                             </h2>
                             <p className="text-sm md:text-lg lg:text-xl xl:text-base text-gray-600">
