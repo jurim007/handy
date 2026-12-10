@@ -1,95 +1,171 @@
 // features/customer/pages/ProviderProfile/ProviderProfile.jsx
 import './ProviderProfile.css';
-import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, MapPin, Send, Star, FileText, Settings, Clock } from 'lucide-react';
-import { PROVIDERS } from '../../../../data/providers';
-import { CATEGORIES } from '../../../../constants/categories';
+import {Link, useParams} from 'react-router-dom';
+import {ArrowLeft, Briefcase, Clock, FileText, MapPin, Send, Settings, Star} from 'lucide-react';
+import {PROVIDERS} from '../../../../data/providers';
+import {CATEGORIES} from '../../../../constants/categories';
 import Button from '../../../../components/ui/Button/Button.jsx';
 import InfoCard from '../../components/InfoCard/InfoCard.jsx';
 
+const DAYS = ['Hën', 'Mar', 'Mër', 'Enj', 'Pre', 'Sht', 'Die'];
+
+const BackLink = () => (
+    <Link
+        to="/customer/dashboard"
+        className="mb-4 inline-flex items-center gap-2 rounded-lg text-sm font-medium text-(--color-muted) transition-colors hover:text-orange-600"
+    >
+        <ArrowLeft size={18}/>
+        Kthehu te lista
+    </Link>
+);
+
+const Chip = ({children}) => (
+    <span className="rounded-full bg-orange-50 px-3 py-1 text-sm font-medium text-orange-600">
+        {children}
+    </span>
+);
+
+const RequestButton = ({className = ''}) => (
+    <Button variant="primary" className={`flex w-full items-center justify-center gap-2 py-3 ${className}`}>
+        <Send size={18}/>
+        Dërgo kërkesë
+    </Button>
+);
+
+const Price = ({price}) => (
+    <p>
+        <span className="text-2xl font-bold text-(--color-dark) sm:text-3xl">{price}</span>{' '}
+        <span className="text-(--color-muted)">L/orë</span>
+    </p>
+);
+
 const ProviderProfile = () => {
-    const { id } = useParams();
-    const navigate = useNavigate();
+    const {id} = useParams();
     const provider = PROVIDERS.find((p) => p.id === Number(id));
 
     if (!provider) {
-        return <p className="p-4">Punëtori nuk u gjet.</p>;
+        return (
+            <div className="mx-auto w-full max-w-7xl px-4 pb-10 sm:px-6 lg:px-10">
+                <BackLink/>
+                <p className="rounded-2xl border border-dashed border-gray-300 bg-white/70 p-8 text-center text-(--color-muted)">
+                    Punëtori nuk u gjet.
+                </p>
+            </div>
+        );
     }
 
-    const { name, city, price, rating, photo } = provider;
+    const {name, city, price, rating, ratingCount, experienceYears, available, photo} = provider;
     const categoryInfo = CATEGORIES.find((c) => c.id === provider.category);
 
     return (
-        <div className="mx-auto max-w-5xl px-4 py-6">
-            <div className="flex flex-col gap-4 rounded-2xl bg-white p-4 shadow-sm md:flex-row md:items-center md:justify-between">
-                <div className="flex gap-4">
-                    <img
-                        src={photo}
-                        alt={name}
-                        className="h-32 w-32 shrink-0 rounded-xl object-cover md:h-44 md:w-44"
-                    />
-                    <div className="min-w-0">
-                        <h1 className="text-xl font-bold md:text-4xl">{name}</h1>
-                        <p className="text-gray-500">{categoryInfo.name}</p>
-                        <div className="flex items-center gap-1 text-sm">
-                            <Star size={16} className="fill-orange-400 text-orange-400" />
-                            <span>{rating}</span>
+        <div className="mx-auto w-full max-w-7xl px-4 pb-10 sm:px-6 lg:px-10">
+            <BackLink/>
+
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-6">
+                {/* Main column */}
+                <div className="flex flex-col gap-4 lg:col-span-2 lg:gap-6">
+                    <section className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:p-6 lg:p-8">
+                        <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:items-start sm:text-left">
+                            <img
+                                src={photo}
+                                alt={name}
+                                className="h-28 w-28 shrink-0 rounded-2xl object-cover sm:h-36 sm:w-36 lg:h-40 lg:w-40"
+                            />
+
+                            <div className="min-w-0 flex-1">
+                                <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+                                    <span className="rounded-full bg-orange-50 px-3 py-1 text-xs font-semibold text-orange-600">
+                                        {categoryInfo.name}
+                                    </span>
+                                    {available && (
+                                        <span className="inline-flex items-center gap-1.5 rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-green-700">
+                                            <span className="h-1.5 w-1.5 rounded-full bg-green-500"/>
+                                            I disponueshëm
+                                        </span>
+                                    )}
+                                </div>
+
+                                <h1 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
+                                    {name}
+                                </h1>
+
+                                <ul className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-(--color-muted) sm:justify-start sm:text-base">
+                                    <li className="flex items-center gap-1.5">
+                                        <Star size={16} className="fill-orange-400 text-orange-400"/>
+                                        <span className="font-semibold text-(--color-dark)">{rating}</span>
+                                        {ratingCount != null && <span>({ratingCount} vlerësime)</span>}
+                                    </li>
+                                    <li className="flex items-center gap-1.5">
+                                        <MapPin size={16}/>
+                                        {city}
+                                    </li>
+                                    {experienceYears != null && (
+                                        <li className="flex items-center gap-1.5">
+                                            <Briefcase size={16}/>
+                                            {experienceYears} vjet përvojë
+                                        </li>
+                                    )}
+                                </ul>
+
+                                {/* Price + CTA live in the sidebar on desktop */}
+                                <div className="mt-5 flex flex-col items-center gap-4 sm:flex-row sm:justify-between lg:hidden">
+                                    <Price price={price}/>
+                                    <RequestButton className="sm:w-auto sm:px-6"/>
+                                </div>
+                            </div>
                         </div>
-                        <div className="flex items-center gap-1 text-sm">
-                            <MapPin size={16} />
-                            <span>{city}</span>
+                    </section>
+
+                    <InfoCard icon={FileText} title="Rreth ofruesit">
+                        <p>{provider.about}</p>
+                    </InfoCard>
+
+                    <InfoCard icon={Settings} title="Shërbimet kryesore">
+                        <div className="flex flex-wrap gap-2">
+                            {provider.services.map((service) => (
+                                <Chip key={service}>{service}</Chip>
+                            ))}
                         </div>
-                        <p className="font-bold text-orange-400">{price} L/orë</p>
-                    </div>
+                    </InfoCard>
                 </div>
 
-                <div className="flex flex-col gap-2 md:w-64">
-                    <Button
-                        variant="primary"
-                        className="flex w-full items-center justify-center gap-2"
-                    >
-                        <Send size={18} />
-                        Dërgo kërkesë
-                    </Button>
-                    <Button
-                        variant="outline"
-                        onClick={() => navigate('/customer/dashboard')}
-                        className="flex w-full items-center justify-center gap-2"
-                    >
-                        <ArrowLeft size={18} />
-                        Kthehu te lista
-                    </Button>
-                </div>
-            </div>
+                {/* Sidebar */}
+                <aside className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:sticky lg:top-6 lg:grid-cols-1 lg:gap-6 lg:self-start">
+                    <section className="hidden rounded-2xl border border-gray-100 bg-white p-6 shadow-sm lg:block">
+                        <p className="text-sm font-medium text-(--color-muted)">Çmimi</p>
+                        <Price price={price}/>
+                        <RequestButton className="mt-5"/>
+                    </section>
 
-            <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-                <InfoCard icon={FileText} title="Rreth ofruesit">
-                    <p>{provider.about}</p>
-                </InfoCard>
+                    <InfoCard icon={Clock} title="Orari i punës">
+                        <div className="grid grid-cols-7 gap-1">
+                            {DAYS.map((day) => {
+                                const works = provider.workdays.includes(day);
+                                return (
+                                    <span
+                                        key={day}
+                                        className={`rounded-lg py-1.5 text-center text-xs font-semibold ${
+                                            works ? 'bg-orange-500 text-white' : 'bg-gray-100 text-gray-400'
+                                        }`}
+                                    >
+                                        {day}
+                                    </span>
+                                );
+                            })}
+                        </div>
+                        <p className="mt-3 font-semibold text-(--color-dark)">
+                            {provider.startTime} – {provider.endTime}
+                        </p>
+                    </InfoCard>
 
-                <InfoCard icon={Settings} title="Shërbimet kryesore">
-                    <div className="flex flex-wrap gap-2">
-                        {provider.services.map((service) => (
-                            <span
-                                key={service}
-                                className="rounded-full bg-orange-400/15 px-3 py-1 text-sm text-orange-400"
-                            >
-                                {service}
-                            </span>
-                        ))}
-                    </div>
-                </InfoCard>
-
-                <InfoCard icon={Clock} title="Orari i punës">
-                    <p>{provider.workdays.join(', ')}</p>
-                    <p>
-                        {provider.startTime} - {provider.endTime}
-                    </p>
-                </InfoCard>
-
-                <InfoCard icon={MapPin} title="Zona e shërbimit">
-                    <p>{provider.serviceArea.join(', ')}</p>
-                </InfoCard>
+                    <InfoCard icon={MapPin} title="Zona e shërbimit">
+                        <div className="flex flex-wrap gap-2">
+                            {provider.serviceArea.map((area) => (
+                                <Chip key={area}>{area}</Chip>
+                            ))}
+                        </div>
+                    </InfoCard>
+                </aside>
             </div>
         </div>
     );
