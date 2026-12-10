@@ -1,10 +1,12 @@
 // features/customer/components/ProviderCard/ProviderCard.jsx
-import {CATEGORIES} from "../../../../constants/categories";
-import {ArrowRight, MapPin} from "lucide-react";
-import Button from "../../../../components/ui/Button/Button.jsx";
+import { useNavigate } from 'react-router-dom';
+import { CATEGORIES } from '../../../../constants/categories';
+import { ArrowRight, MapPin } from 'lucide-react';
+import Button from '../../../../components/ui/Button/Button.jsx';
 
-const ProviderCard = ({provider}) => {
-    const {name, city, price, photo} = provider;
+const ProviderCard = ({ provider }) => {
+    const { id, name, city, price, photo } = provider;
+    const navigate = useNavigate();
 
     const categoryInfo = CATEGORIES.find((c) => c.id === provider.category);
 
@@ -24,20 +26,24 @@ const ProviderCard = ({provider}) => {
                     </span>
 
                     <div className="mt-2 flex items-center gap-1 text-sm text-(--color-muted)">
-                        <MapPin size={14} className="shrink-0"/>
+                        <MapPin size={14} className="shrink-0" />
                         <span className="truncate">{city}</span>
                     </div>
 
                     <p className="mt-1 text-sm">
-                        <span className="text-base font-bold text-(--color-dark)">{price}</span>{" "}
+                        <span className="text-base font-bold text-(--color-dark)">{price}</span>{' '}
                         <span className="text-(--color-muted)">L/orë</span>
                     </p>
                 </div>
             </div>
 
-            <Button variant="soft" className="mt-auto flex w-full items-center justify-between text-sm">
+            <Button
+                variant="soft"
+                onClick={() => navigate(`/customer/provider/${id}`)}
+                className="mt-auto flex w-full items-center justify-between text-sm"
+            >
                 Shiko Profilin
-                <ArrowRight size={18}/>
+                <ArrowRight size={18} />
             </Button>
         </article>
     );
