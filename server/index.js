@@ -10,7 +10,7 @@ app.get('/api/health', (req, res) => {
 });
 
 app.get('/api/providers', (req, res) => {
-    res.json([PROVIDERS]);
+    res.json(PROVIDERS);
 });
 
 app.listen(3000, () => console.log('Server running on port 3000'));
