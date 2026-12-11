@@ -1,5 +1,6 @@
 // features/customer/pages/Dashboard/Dashboard.jsx
 import './Dashboard.css';
+import { useAuth } from '../../../auth/AuthContext.jsx';
 import ProviderCard from '../../components/ProviderCard/ProviderCard';
 import CategoryTiles from '../../components/CategoryTiles/CategoryTiles';
 import FilterBar from '../../components/FilterBar/FilterBar.jsx';
@@ -14,6 +15,8 @@ const Dashboard = () => {
     const [providers, setProviders] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(false);
+
+    const { user } = useAuth();
 
     useEffect(() => {
         fetch('http://localhost:3000/api/providers')
@@ -49,7 +52,7 @@ const Dashboard = () => {
         <div className="mx-auto w-full max-w-7xl px-4 pb-10 sm:px-6 lg:px-10">
             <section className="mb-6 text-center md:mb-8">
                 <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-                    Përshëndetje, Juri
+                    Përshëndetje, {user.name.split(' ')[0]}
                 </h1>
                 <p className="mt-2 text-base text-(--color-muted) sm:text-lg">
                     Çfarë shërbimi ju duhet sot?
