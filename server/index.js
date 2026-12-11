@@ -16,6 +16,17 @@ app.get('/api/providers', async (req, res) => {
     res.json(providers);
 });
 
+app.get('/api/providers/:id', async (req, res) => {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+        return res.status(404).json({ message: 'Provider not found' });
+    }
+    const provider = await Provider.findById(req.params.id);
+    if (!provider) {
+        return res.status(404).json({ message: 'Provider not found' });
+    }
+    res.json(provider);
+});
+
 mongoose
     .connect(process.env.MONGODB_URI)
     .then(() => console.log('MongoDB connected'))
