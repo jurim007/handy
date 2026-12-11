@@ -1,9 +1,14 @@
 // app/App.jsx
-import { RouterProvider } from "react-router-dom";
-import router from "./router";
+import { RouterProvider } from 'react-router-dom';
+import router from './router';
+import { AuthProvider } from '../features/auth/AuthContext';
 
 function App() {
-  return <RouterProvider router={router} />;
+    return (
+        <AuthProvider>
+            <RouterProvider router={router} />
+        </AuthProvider>
+    );
 }
 
 export default App;
