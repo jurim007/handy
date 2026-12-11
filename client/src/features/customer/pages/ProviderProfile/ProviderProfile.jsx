@@ -1,9 +1,9 @@
 // features/customer/pages/ProviderProfile/ProviderProfile.jsx
 import './ProviderProfile.css';
-import {Link, useParams} from 'react-router-dom';
-import {ArrowLeft, Briefcase, Clock, FileText, MapPin, Send, Settings, Star} from 'lucide-react';
-import {PROVIDERS} from '../../../../data/providers';
-import {CATEGORIES} from '../../../../constants/categories';
+import { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { ArrowLeft, Briefcase, Clock, FileText, MapPin, Send, Settings, Star } from 'lucide-react';
+import { CATEGORIES } from '../../../../constants/categories'; // PROVIDERS import removed
 import Button from '../../../../components/ui/Button/Button.jsx';
 import InfoCard from '../../components/InfoCard/InfoCard.jsx';
 
@@ -14,25 +14,28 @@ const BackLink = () => (
         to="/customer/dashboard"
         className="mb-4 inline-flex items-center gap-2 rounded-lg text-sm font-medium text-(--color-muted) transition-colors hover:text-orange-600"
     >
-        <ArrowLeft size={18}/>
+        <ArrowLeft size={18} />
         Kthehu te lista
     </Link>
 );
 
-const Chip = ({children}) => (
+const Chip = ({ children }) => (
     <span className="rounded-full bg-orange-50 px-3 py-1 text-sm font-medium text-orange-600">
         {children}
     </span>
 );
 
-const RequestButton = ({className = ''}) => (
-    <Button variant="primary" className={`flex w-full items-center justify-center gap-2 py-3 ${className}`}>
-        <Send size={18}/>
+const RequestButton = ({ className = '' }) => (
+    <Button
+        variant="primary"
+        className={`flex w-full items-center justify-center gap-2 py-3 ${className}`}
+    >
+        <Send size={18} />
         Dërgo kërkesë
     </Button>
 );
 
-const Price = ({price}) => (
+const Price = ({ price }) => (
     <p>
         <span className="text-2xl font-bold text-(--color-dark) sm:text-3xl">{price}</span>{' '}
         <span className="text-(--color-muted)">L/orë</span>
@@ -40,13 +43,32 @@ const Price = ({price}) => (
 );
 
 const ProviderProfile = () => {
-    const {id} = useParams();
-    const provider = PROVIDERS.find((p) => p.id === Number(id));
+    const { id } = useParams();
+
+    const [provider, setProvider] = useState(null);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        fetch(`http://localhost:3000/api/providers/${id}`)
+            .then((res) => (res.ok ? res.json() : null))
+            .then((data) => {
+                setProvider(data);
+                setLoading(false);
+            })
+            .catch(() => {
+                setProvider(null);
+                setLoading(false);
+            });
+    }, [id]);
+
+    if (loading) {
+        return <p className="p-8 text-center text-(--color-muted)">Duke ngarkuar...</p>;
+    }
 
     if (!provider) {
         return (
             <div className="mx-auto w-full max-w-7xl px-4 pb-10 sm:px-6 lg:px-10">
-                <BackLink/>
+                <BackLink />
                 <p className="rounded-2xl border border-dashed border-gray-300 bg-white/70 p-8 text-center text-(--color-muted)">
                     Punëtori nuk u gjet.
                 </p>
@@ -54,12 +76,12 @@ const ProviderProfile = () => {
         );
     }
 
-    const {name, city, price, rating, ratingCount, experienceYears, available, photo} = provider;
+    const { name, city, price, rating, ratingCount, experienceYears, available, photo } = provider;
     const categoryInfo = CATEGORIES.find((c) => c.id === provider.category);
 
     return (
         <div className="mx-auto w-full max-w-7xl px-4 pb-10 sm:px-6 lg:px-10">
-            <BackLink/>
+            <BackLink />
 
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-6">
                 {/* Main column */}
@@ -79,7 +101,7 @@ const ProviderProfile = () => {
                                     </span>
                                     {available && (
                                         <span className="inline-flex items-center gap-1.5 rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-green-700">
-                                            <span className="h-1.5 w-1.5 rounded-full bg-green-500"/>
+                                            <span className="h-1.5 w-1.5 rounded-full bg-green-500" />
                                             I disponueshëm
                                         </span>
                                     )}
@@ -91,17 +113,24 @@ const ProviderProfile = () => {
 
                                 <ul className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-(--color-muted) sm:justify-start sm:text-base">
                                     <li className="flex items-center gap-1.5">
-                                        <Star size={16} className="fill-orange-400 text-orange-400"/>
-                                        <span className="font-semibold text-(--color-dark)">{rating}</span>
-                                        {ratingCount != null && <span>({ratingCount} vlerësime)</span>}
+                                        <Star
+                                            size={16}
+                                            className="fill-orange-400 text-orange-400"
+                                        />
+                                        <span className="font-semibold text-(--color-dark)">
+                                            {rating}
+                                        </span>
+                                        {ratingCount != null && (
+                                            <span>({ratingCount} vlerësime)</span>
+                                        )}
                                     </li>
                                     <li className="flex items-center gap-1.5">
-                                        <MapPin size={16}/>
+                                        <MapPin size={16} />
                                         {city}
                                     </li>
                                     {experienceYears != null && (
                                         <li className="flex items-center gap-1.5">
-                                            <Briefcase size={16}/>
+                                            <Briefcase size={16} />
                                             {experienceYears} vjet përvojë
                                         </li>
                                     )}
@@ -109,8 +138,8 @@ const ProviderProfile = () => {
 
                                 {/* Price + CTA live in the sidebar on desktop */}
                                 <div className="mt-5 flex flex-col items-center gap-4 sm:flex-row sm:justify-between lg:hidden">
-                                    <Price price={price}/>
-                                    <RequestButton className="sm:w-auto sm:px-6"/>
+                                    <Price price={price} />
+                                    <RequestButton className="sm:w-auto sm:px-6" />
                                 </div>
                             </div>
                         </div>
@@ -133,8 +162,8 @@ const ProviderProfile = () => {
                 <aside className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:sticky lg:top-6 lg:grid-cols-1 lg:gap-6 lg:self-start">
                     <section className="hidden rounded-2xl border border-gray-100 bg-white p-6 shadow-sm lg:block">
                         <p className="text-sm font-medium text-(--color-muted)">Çmimi</p>
-                        <Price price={price}/>
-                        <RequestButton className="mt-5"/>
+                        <Price price={price} />
+                        <RequestButton className="mt-5" />
                     </section>
 
                     <InfoCard icon={Clock} title="Orari i punës">
@@ -145,7 +174,9 @@ const ProviderProfile = () => {
                                     <span
                                         key={day}
                                         className={`rounded-lg py-1.5 text-center text-xs font-semibold ${
-                                            works ? 'bg-orange-500 text-white' : 'bg-gray-100 text-gray-400'
+                                            works
+                                                ? 'bg-orange-500 text-white'
+                                                : 'bg-gray-100 text-gray-400'
                                         }`}
                                     >
                                         {day}
