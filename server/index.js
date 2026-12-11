@@ -1,7 +1,9 @@
 import express from 'express';
+import cors from 'cors';
 import { PROVIDERS } from './data/providers.js';
 
 const app = express();
+app.use(cors());
 
 app.get('/api/health', (req, res) => {
     res.json({ ok: true });
