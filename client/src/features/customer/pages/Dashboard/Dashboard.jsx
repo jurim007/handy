@@ -1,16 +1,32 @@
 // features/customer/pages/Dashboard/Dashboard.jsx
 import './Dashboard.css';
-import {PROVIDERS} from '../../../../data/providers';
 import ProviderCard from '../../components/ProviderCard/ProviderCard';
 import CategoryTiles from '../../components/CategoryTiles/CategoryTiles';
 import FilterBar from '../../components/FilterBar/FilterBar.jsx';
-import {useState} from 'react';
+import { useEffect, useState } from 'react';
 
 const Dashboard = () => {
     const [selectedCategory, setSelectedCategory] = useState('');
     const [sortOrder, setSortOrder] = useState('');
     const [day, setDay] = useState('');
     const [zone, setZone] = useState('');
+
+    const [providers, setProviders] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(false);
+
+    useEffect(() => {
+        fetch('http://localhost:3000/api/providers')
+            .then((res) => res.json())
+            .then((data) => {
+                setProviders(data);
+                setLoading(false);
+            })
+            .catch(() => {
+                setError(true);
+                setLoading(false);
+            });
+    }, []);
 
     const clearFilters = () => {
         setSelectedCategory('');
@@ -19,7 +35,7 @@ const Dashboard = () => {
         setZone('');
     };
 
-    const filteredProviders = PROVIDERS.filter(
+    const filteredProviders = providers.filter(
         (p) =>
             (selectedCategory === '' || p.category === selectedCategory) &&
             (zone === '' || p.serviceArea.includes(zone)) &&
@@ -40,7 +56,7 @@ const Dashboard = () => {
                 </p>
             </section>
 
-            <CategoryTiles selectedCategory={selectedCategory} onSelect={setSelectedCategory}/>
+            <CategoryTiles selectedCategory={selectedCategory} onSelect={setSelectedCategory} />
 
             <FilterBar
                 selectedCategory={selectedCategory}
@@ -57,22 +73,38 @@ const Dashboard = () => {
             <section>
                 <div className="mb-4 flex items-baseline justify-between gap-3">
                     <h2 className="text-xl font-bold sm:text-2xl">Punëtorë pranë jush</h2>
-                    <span className="text-sm text-(--color-muted)">
-                        {filteredProviders.length} rezultate
-                    </span>
+                    {!loading && !error && (
+                        <span className="text-sm text-(--color-muted)">
+                            {filteredProviders.length} rezultate
+                        </span>
+                    )}
                 </div>
 
-                {filteredProviders.length === 0 ? (
-                    <p className="rounded-2xl border border-dashed border-gray-300 bg-white/70 p-8 text-center text-(--color-muted)">
-                        Nuk u gjet asnjë punëtor në këtë kategori.
+                {loading && (
+                    <p className="p-8 text-center text-(--color-muted)">
+                        Duke ngarkuar punëtorët...
                     </p>
-                ) : (
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                        {filteredProviders.map((provider) => (
-                            <ProviderCard key={provider.id} provider={provider}/>
-                        ))}
-                    </div>
                 )}
+
+                {error && (
+                    <p className="rounded-2xl border border-dashed border-gray-300 bg-white/70 p-8 text-center text-(--color-muted)">
+                        Nuk u arrit lidhja me serverin.
+                    </p>
+                )}
+
+                {!loading &&
+                    !error &&
+                    (filteredProviders.length === 0 ? (
+                        <p className="rounded-2xl border border-dashed border-gray-300 bg-white/70 p-8 text-center text-(--color-muted)">
+                            Nuk u gjet asnjë punëtor në këtë kategori.
+                        </p>
+                    ) : (
+                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                            {filteredProviders.map((provider) => (
+                                <ProviderCard key={provider.id} provider={provider} />
+                            ))}
+                        </div>
+                    ))}
             </section>
         </div>
     );
