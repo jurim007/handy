@@ -2,7 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import 'dotenv/config';
 import mongoose from 'mongoose';
-import { PROVIDERS } from './data/providers.js';
+import Provider from './models/Provider.js';
 
 const app = express();
 app.use(cors());
@@ -11,8 +11,9 @@ app.get('/api/health', (req, res) => {
     res.json({ ok: true });
 });
 
-app.get('/api/providers', (req, res) => {
-    res.json(PROVIDERS);
+app.get('/api/providers', async (req, res) => {
+    const providers = await Provider.find();
+    res.json(providers);
 });
 
 mongoose
