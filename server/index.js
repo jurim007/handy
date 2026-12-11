@@ -1,5 +1,5 @@
 import express from 'express';
-import { PROVIDERS } from './server/data/providers.js';
+import { PROVIDERS } from './data/providers.js';
 
 const app = express();
 
