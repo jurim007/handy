@@ -1,30 +1,54 @@
+// server/routes/auth.js
 import express from 'express';
 import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 
 const router = express.Router();
 
 router.post('/register', async (req, res) => {
-    const { name, email, password, role } = req.body;
+    const { name, password, role, address } = req.body;
+    const phone = req.body.phone?.replace(/\s+/g, '');
 
-    if (!name || !email || !password) {
+    if (!name || !phone || !password) {
         return res.status(400).json({ message: 'Plotëso të gjitha fushat.' });
     }
 
-    const exists = await User.findOne({ email });
+    const exists = await User.findOne({ phone });
     if (exists) {
-        return res.status(409).json({ message: 'Ky email ekziston.' });
+        return res.status(409).json({ message: 'Ky numër ekziston.' });
     }
 
     const passwordHash = await bcrypt.hash(password, 10);
     const user = await User.create({
         name,
-        email,
+        phone,
+        address,
         passwordHash,
         role: role === 'provider' ? 'provider' : 'customer',
     });
 
-    res.status(201).json({ id: user.id, name: user.name, email: user.email, role: user.role });
+    res.status(201).json({ id: user.id, name: user.name, phone: user.phone, role: user.role });
+});
+
+router.post('/login', async (req, res) => {
+    const { password } = req.body;
+    const phone = req.body.phone?.replace(/\s+/g, '');
+
+    const user = await User.findOne({ phone });
+    const ok = user && (await bcrypt.compare(password, user.passwordHash));
+    if (!ok) {
+        return res.status(401).json({ message: 'Numri ose fjalëkalimi i gabuar.' });
+    }
+
+    const token = jwt.sign({ id: user.id, role: user.role }, process.env.JWT_SECRET, {
+        expiresIn: '7d',
+    });
+
+    res.json({
+        token,
+        user: { id: user.id, name: user.name, phone: user.phone, role: user.role },
+    });
 });
 
 export default router;
