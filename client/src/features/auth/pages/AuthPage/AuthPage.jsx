@@ -1,5 +1,7 @@
 // features/auth/pages/AuthPage/AuthPage.jsx
 import './AuthPage.css';
+import { useAuth } from '../../AuthContext';
+import { postJson } from '../../../../lib/api';
 
 import HandyLogo from '../../../../assets/logo/handy-logo.png';
 
@@ -40,43 +42,31 @@ const AuthPage = ({ role }) => {
     const [endTime, setEndTime] = useState('');
     const [password, setPassword] = useState('');
 
+    const [error, setError] = useState('');
+    const { login } = useAuth();
+
     const navigate = useNavigate();
 
     const roleName = role === 'customer' ? 'klient' : 'ofrues';
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
+        setError('');
 
-        // 1. workdays check (the browser can't check chips)
         if (mode === 'register' && role === 'provider' && workdays.length === 0) {
-            alert('Zgjidh të paktën një ditë pune');
+            setError('Zgjidh të paktën një ditë pune');
             return;
         }
 
-        // 2. build `data` for the current case
-        let data;
-        if (mode === 'login') {
-            data = { phone, password };
-        } else if (role === 'customer') {
-            data = { phone, password, name, address };
-        } else {
-            data = {
-                phone,
-                password,
-                name,
-                category,
-                price,
-                workdays,
-                startTime,
-                endTime,
-            };
-        }
-
-        // 3. for now, just look at it
-        console.log(data);
-
-        if (role === 'customer') {
-            navigate('/customer/dashboard');
+        try {
+            if (mode === 'register') {
+                await postJson('/auth/register', { name, phone, password, address, role });
+            }
+            const { token, user } = await postJson('/auth/login', { phone, password });
+            login(token, user);
+            if (user.role === 'customer') navigate('/customer/dashboard');
+        } catch (err) {
+            setError(err.message);
         }
     };
 
@@ -228,6 +218,8 @@ const AuthPage = ({ role }) => {
                         placeholder="P.sh. Fjalëkalimi123"
                         required
                     />
+
+                    {error && <p className="text-center text-sm text-red-500">{error}</p>}
 
                     <Button type="submit" className="relative">
                         {mode === 'login' ? 'Hyr' : 'Regjistrohu'}
