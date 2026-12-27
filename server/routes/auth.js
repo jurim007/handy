@@ -60,6 +60,11 @@ router.post('/login', async (req, res) => {
     });
 });
 
+router.post('/logout', (req, res) => {
+    res.clearCookie('token', COOKIE_OPTIONS);
+    res.json({ ok: true });
+});
+
 router.get('/me', requireAuth, async (req, res) => {
     const user = await User.findById(req.auth.id);
     if (!user) {
