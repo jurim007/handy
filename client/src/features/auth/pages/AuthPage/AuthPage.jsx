@@ -62,8 +62,8 @@ const AuthPage = ({ role }) => {
             if (mode === 'register') {
                 await postJson('/auth/register', { name, phone, password, address, role });
             }
-            const { token, user } = await postJson('/auth/login', { phone, password });
-            login(token, user);
+            const { user } = await postJson('/auth/login', { phone, password });
+            login(user);
             if (user.role === 'customer') navigate('/customer/dashboard');
         } catch (err) {
             setError(err.message);
