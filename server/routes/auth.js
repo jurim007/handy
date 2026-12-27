@@ -3,6 +3,7 @@ import express from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
+import requireAuth from '../middleware/requireAuth.js';
 
 const router = express.Router();
 
@@ -57,6 +58,15 @@ router.post('/login', async (req, res) => {
         token,
         user: { id: user.id, name: user.name, phone: user.phone, role: user.role },
     });
+});
+
+router.get('/me', requireAuth, async (req, res) => {
+    const user = await User.findById(req.auth.id);
+    if (!user) {
+        return res.status(401).json({ message: 'Duhet të hysh në llogari.' });
+    }
+
+    res.json({ id: user.id, name: user.name, phone: user.phone, role: user.role });
 });
 
 export default router;
