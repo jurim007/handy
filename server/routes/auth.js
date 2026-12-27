@@ -6,6 +6,13 @@ import User from '../models/User.js';
 
 const router = express.Router();
 
+const COOKIE_OPTIONS = {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+};
+const SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000;
+
 router.post('/register', async (req, res) => {
     const { name, password, role, address } = req.body;
     const phone = req.body.phone?.replace(/\s+/g, '');
@@ -45,6 +52,7 @@ router.post('/login', async (req, res) => {
         expiresIn: '7d',
     });
 
+    res.cookie('token', token, { ...COOKIE_OPTIONS, maxAge: SEVEN_DAYS });
     res.json({
         token,
         user: { id: user.id, name: user.name, phone: user.phone, role: user.role },
