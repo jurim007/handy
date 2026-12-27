@@ -36,10 +36,10 @@ const router = createBrowserRouter([
                     { path: 'requests', element: <Requests /> },
                     { path: 'profile', element: <Profile /> },
                     { path: 'provider/:id', element: <ProviderProfile /> },
-                ], // closes the four pages
-            }, // closes the "/customer" route
-        ], // closes the ProtectedRoute children
-    }, // closes the ProtectedRoute route
+                ],
+            },
+        ],
+    },
 ]);
 
 export default router;
