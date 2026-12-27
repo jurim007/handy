@@ -55,7 +55,6 @@ router.post('/login', async (req, res) => {
 
     res.cookie('token', token, { ...COOKIE_OPTIONS, maxAge: SEVEN_DAYS });
     res.json({
-        token,
         user: { id: user.id, name: user.name, phone: user.phone, role: user.role },
     });
 });
