@@ -60,7 +60,18 @@ const AuthPage = ({ role }) => {
 
         try {
             if (mode === 'register') {
-                await postJson('/auth/register', { name, phone, password, address, role });
+                await postJson('/auth/register', {
+                    name,
+                    phone,
+                    password,
+                    address,
+                    role,
+                    category,
+                    price,
+                    workdays,
+                    startTime,
+                    endTime,
+                });
             }
             const { user } = await postJson('/auth/login', { phone, password });
             login(user);
