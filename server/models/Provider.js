@@ -2,6 +2,7 @@ import mongoose from 'mongoose';
 
 const providerSchema = new mongoose.Schema(
     {
+        user: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
         name: { type: String, required: true },
         category: { type: String, required: true },
         photo: String,

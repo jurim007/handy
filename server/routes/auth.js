@@ -3,6 +3,7 @@ import express from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
+import Provider from '../models/Provider.js';
 import requireAuth from '../middleware/requireAuth.js';
 
 const router = express.Router();
@@ -16,10 +17,19 @@ const SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000;
 
 router.post('/register', async (req, res) => {
     const { name, password, role, address } = req.body;
+    const { category, price, workdays, startTime, endTime } = req.body;
     const phone = req.body.phone?.replace(/\s+/g, '');
 
     if (!name || !phone || !password) {
         return res.status(400).json({ message: 'Plotëso të gjitha fushat.' });
+    }
+
+    if (role === 'provider') {
+        const complete =
+            category && Number(price) > 0 && workdays?.length > 0 && startTime && endTime;
+        if (!complete) {
+            return res.status(400).json({ message: 'Plotëso të dhënat e punës.' });
+        }
     }
 
     const exists = await User.findOne({ phone });
@@ -35,6 +45,18 @@ router.post('/register', async (req, res) => {
         passwordHash,
         role: role === 'provider' ? 'provider' : 'customer',
     });
+
+    if (user.role === 'provider') {
+        await Provider.create({
+            user: user.id,
+            name,
+            category,
+            price,
+            workdays,
+            startTime,
+            endTime,
+        });
+    }
 
     res.status(201).json({ id: user.id, name: user.name, phone: user.phone, role: user.role });
 });
