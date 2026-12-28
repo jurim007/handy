@@ -17,10 +17,11 @@ import WorkdaysPicker from '../../../../components/ui/WorkdaysPicker/WorkdaysPic
 
 import { HOURS } from '../../../../constants/hours';
 import { CATEGORIES } from '../../../../constants/categories';
+import { CITIES } from '../../../../constants/cities';
 
 import {
     ArrowRight,
-    CircleEuro,
+    Banknote,
     Clock,
     ListSortDescending,
     Lock,
@@ -36,6 +37,7 @@ const AuthPage = ({ role }) => {
     const [name, setName] = useState('');
     const [address, setAddress] = useState('');
     const [category, setCategory] = useState('');
+    const [city, setCity] = useState('');
     const [price, setPrice] = useState('');
     const [workdays, setWorkdays] = useState([]);
     const [startTime, setStartTime] = useState('');
@@ -67,6 +69,7 @@ const AuthPage = ({ role }) => {
                     address,
                     role,
                     category,
+                    city,
                     price,
                     workdays,
                     startTime,
@@ -180,13 +183,23 @@ const AuthPage = ({ role }) => {
                                         required
                                     />
 
+                                    <Dropdown
+                                        label="Qyteti"
+                                        icon={MapPin}
+                                        options={CITIES}
+                                        value={city}
+                                        onChange={(e) => setCity(e.target.value)}
+                                        placeholder="Zgjidh qytetin"
+                                        required
+                                    />
+
                                     <Input
-                                        label="Çmimi për orë"
+                                        label="Çmimi për orë (Lekë)"
                                         type="number"
-                                        icon={CircleEuro}
+                                        icon={Banknote}
                                         value={price}
                                         onChange={(e) => setPrice(e.target.value)}
-                                        placeholder="P.sh. 10 €"
+                                        placeholder="P.sh. 700"
                                         required
                                     />
 

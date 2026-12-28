@@ -1,8 +1,9 @@
 // features/customer/components/FilterBar/FilterBar.jsx
 import {CATEGORIES} from '../../../../constants/categories.js';
+import {CITIES} from '../../../../constants/cities.js';
 import Button from '../../../../components/ui/Button/Button.jsx';
 import Dropdown from '../../../../components/ui/Dropdown/Dropdown.jsx';
-import {CalendarDays, CircleEuro, ListSortDescending, MapPin} from 'lucide-react';
+import {Banknote, CalendarDays, ListSortDescending, MapPin} from 'lucide-react';
 
 const FilterBar = ({
                        selectedCategory,
@@ -26,7 +27,7 @@ const FilterBar = ({
             />
 
             <Dropdown
-                icon={CircleEuro}
+                icon={Banknote}
                 options={[
                     {value: 'asc', label: 'Çmimi: nga më i ulëti'},
                     {value: 'desc', label: 'Çmimi: nga më i larti'},
@@ -38,11 +39,7 @@ const FilterBar = ({
 
             <Dropdown
                 icon={MapPin}
-                options={[
-                    {value: 'Tiranë', label: 'Tiranë'},
-                    {value: 'Durrës', label: 'Durrës'},
-                    {value: 'Shkodër', label: 'Shkodër'},
-                ]}
+                options={CITIES}
                 value={zone}
                 onChange={(e) => onZoneChange(e.target.value)}
                 placeholder="Të gjitha zonat"

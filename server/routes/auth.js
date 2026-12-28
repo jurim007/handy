@@ -17,7 +17,7 @@ const SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000;
 
 router.post('/register', async (req, res) => {
     const { name, password, role, address } = req.body;
-    const { category, price, workdays, startTime, endTime } = req.body;
+    const { category, city, price, workdays, startTime, endTime } = req.body;
     const phone = req.body.phone?.replace(/\s+/g, '');
 
     if (!name || !phone || !password) {
@@ -26,7 +26,12 @@ router.post('/register', async (req, res) => {
 
     if (role === 'provider') {
         const complete =
-            category && Number(price) > 0 && workdays?.length > 0 && startTime && endTime;
+            category &&
+            city &&
+            Number(price) > 0 &&
+            workdays?.length > 0 &&
+            startTime &&
+            endTime;
         if (!complete) {
             return res.status(400).json({ message: 'Plotëso të dhënat e punës.' });
         }
@@ -51,6 +56,8 @@ router.post('/register', async (req, res) => {
             user: user.id,
             name,
             category,
+            city,
+            serviceArea: [city],
             price,
             workdays,
             startTime,
