@@ -2,6 +2,7 @@
 import { useNavigate } from 'react-router-dom';
 import { CATEGORIES } from '../../../../constants/categories';
 import { ArrowRight, MapPin } from 'lucide-react';
+import ProviderPhoto from '../ProviderPhoto/ProviderPhoto';
 import Button from '../../../../components/ui/Button/Button.jsx';
 
 const ProviderCard = ({ provider }) => {
@@ -13,10 +14,10 @@ const ProviderCard = ({ provider }) => {
     return (
         <article className="flex flex-col gap-4 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
             <div className="flex gap-4">
-                <img
-                    src={photo}
-                    alt={name}
-                    className="h-20 w-20 shrink-0 rounded-xl object-cover sm:h-24 sm:w-24"
+                <ProviderPhoto
+                    photo={photo}
+                    name={name}
+                    className="h-20 w-20 rounded-xl sm:h-24 sm:w-24"
                 />
                 <div className="min-w-0 flex-1">
                     <h3 className="truncate font-bold">{name}</h3>
@@ -25,10 +26,12 @@ const ProviderCard = ({ provider }) => {
                         {categoryInfo.name}
                     </span>
 
-                    <div className="mt-2 flex items-center gap-1 text-sm text-(--color-muted)">
-                        <MapPin size={14} className="shrink-0" />
-                        <span className="truncate">{city}</span>
-                    </div>
+                    {city && (
+                        <div className="mt-2 flex items-center gap-1 text-sm text-(--color-muted)">
+                            <MapPin size={14} className="shrink-0" />
+                            <span className="truncate">{city}</span>
+                        </div>
+                    )}
 
                     <p className="mt-1 text-sm">
                         <span className="text-base font-bold text-(--color-dark)">{price}</span>{' '}

@@ -5,6 +5,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Briefcase, Clock, FileText, MapPin, Send, Settings, Star } from 'lucide-react';
 import { CATEGORIES } from '../../../../constants/categories'; // PROVIDERS import removed
 import Button from '../../../../components/ui/Button/Button.jsx';
+import ProviderPhoto from '../../components/ProviderPhoto/ProviderPhoto.jsx';
 import InfoCard from '../../components/InfoCard/InfoCard.jsx';
 
 const DAYS = ['Hën', 'Mar', 'Mër', 'Enj', 'Pre', 'Sht', 'Die'];
@@ -88,10 +89,10 @@ const ProviderProfile = () => {
                 <div className="flex flex-col gap-4 lg:col-span-2 lg:gap-6">
                     <section className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:p-6 lg:p-8">
                         <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:items-start sm:text-left">
-                            <img
-                                src={photo}
-                                alt={name}
-                                className="h-28 w-28 shrink-0 rounded-2xl object-cover sm:h-36 sm:w-36 lg:h-40 lg:w-40"
+                            <ProviderPhoto
+                                photo={photo}
+                                name={name}
+                                className="h-28 w-28 rounded-2xl sm:h-36 sm:w-36 lg:h-40 lg:w-40"
                             />
 
                             <div className="min-w-0 flex-1">
@@ -112,22 +113,26 @@ const ProviderProfile = () => {
                                 </h1>
 
                                 <ul className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-(--color-muted) sm:justify-start sm:text-base">
-                                    <li className="flex items-center gap-1.5">
-                                        <Star
-                                            size={16}
-                                            className="fill-orange-400 text-orange-400"
-                                        />
-                                        <span className="font-semibold text-(--color-dark)">
-                                            {rating}
-                                        </span>
-                                        {ratingCount != null && (
-                                            <span>({ratingCount} vlerësime)</span>
-                                        )}
-                                    </li>
-                                    <li className="flex items-center gap-1.5">
-                                        <MapPin size={16} />
-                                        {city}
-                                    </li>
+                                    {rating != null && (
+                                        <li className="flex items-center gap-1.5">
+                                            <Star
+                                                size={16}
+                                                className="fill-orange-400 text-orange-400"
+                                            />
+                                            <span className="font-semibold text-(--color-dark)">
+                                                {rating}
+                                            </span>
+                                            {ratingCount != null && (
+                                                <span>({ratingCount} vlerësime)</span>
+                                            )}
+                                        </li>
+                                    )}
+                                    {city && (
+                                        <li className="flex items-center gap-1.5">
+                                            <MapPin size={16} />
+                                            {city}
+                                        </li>
+                                    )}
                                     {experienceYears != null && (
                                         <li className="flex items-center gap-1.5">
                                             <Briefcase size={16} />
