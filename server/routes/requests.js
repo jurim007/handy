@@ -1,0 +1,49 @@
+// server/routes/requests.js
+import express from 'express';
+import mongoose from 'mongoose';
+import Provider from '../models/Provider.js';
+import Request from '../models/Request.js';
+import User from '../models/User.js';
+import requireAuth from '../middleware/requireAuth.js';
+
+const router = express.Router();
+
+router.post('/', requireAuth, async (req, res) => {
+    if (req.auth.role !== 'customer') {
+        return res.status(403).json({ message: 'Vetëm klientët mund të dërgojnë kërkesa.' });
+    }
+
+    const { providerId, date, time } = req.body;
+    const description = req.body.description?.trim();
+
+    if (!description || !date || !time) {
+        return res.status(400).json({ message: 'Plotëso të gjitha fushat.' });
+    }
+    if (description.length > 300) {
+        return res.status(400).json({ message: 'Përshkrimi është shumë i gjatë.' });
+    }
+
+    const provider =
+        mongoose.isValidObjectId(providerId) && (await Provider.findById(providerId));
+    if (!provider) {
+        return res.status(404).json({ message: 'Punëtori nuk u gjet.' });
+    }
+
+    const customer = await User.findById(req.auth.id);
+    if (!customer) {
+        return res.status(401).json({ message: 'Duhet të hysh në llogari.' });
+    }
+
+    const request = await Request.create({
+        customer: customer.id,
+        provider: provider.id,
+        description,
+        address: customer.address,
+        date,
+        time,
+    });
+
+    res.status(201).json(request);
+});
+
+export default router;
