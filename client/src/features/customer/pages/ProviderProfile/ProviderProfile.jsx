@@ -6,6 +6,7 @@ import { ArrowLeft, Briefcase, Clock, FileText, MapPin, Send, Settings, Star } f
 import { CATEGORIES } from '../../../../constants/categories'; // PROVIDERS import removed
 import Button from '../../../../components/ui/Button/Button.jsx';
 import ProviderPhoto from '../../components/ProviderPhoto/ProviderPhoto.jsx';
+import RequestForm from '../../components/RequestForm/RequestForm.jsx';
 import InfoCard from '../../components/InfoCard/InfoCard.jsx';
 
 const DAYS = ['Hën', 'Mar', 'Mër', 'Enj', 'Pre', 'Sht', 'Die'];
@@ -26,9 +27,10 @@ const Chip = ({ children }) => (
     </span>
 );
 
-const RequestButton = ({ className = '' }) => (
+const RequestButton = ({ onClick, className = '' }) => (
     <Button
         variant="primary"
+        onClick={onClick}
         className={`flex w-full items-center justify-center gap-2 py-3 ${className}`}
     >
         <Send size={18} />
@@ -48,6 +50,7 @@ const ProviderProfile = () => {
 
     const [provider, setProvider] = useState(null);
     const [loading, setLoading] = useState(true);
+    const [showForm, setShowForm] = useState(false);
 
     useEffect(() => {
         fetch(`http://localhost:3000/api/providers/${id}`)
@@ -144,11 +147,16 @@ const ProviderProfile = () => {
                                 {/* Price + CTA live in the sidebar on desktop */}
                                 <div className="mt-5 flex flex-col items-center gap-4 sm:flex-row sm:justify-between lg:hidden">
                                     <Price price={price} />
-                                    <RequestButton className="sm:w-auto sm:px-6" />
+                                    <RequestButton
+                                        onClick={() => setShowForm(true)}
+                                        className="sm:w-auto sm:px-6"
+                                    />
                                 </div>
                             </div>
                         </div>
                     </section>
+
+                    {showForm && <RequestForm providerId={id} />}
 
                     <InfoCard icon={FileText} title="Rreth ofruesit">
                         <p>{provider.about}</p>
@@ -168,7 +176,7 @@ const ProviderProfile = () => {
                     <section className="hidden rounded-2xl border border-gray-100 bg-white p-6 shadow-sm lg:block">
                         <p className="text-sm font-medium text-(--color-muted)">Çmimi</p>
                         <Price price={price} />
-                        <RequestButton className="mt-5" />
+                        <RequestButton onClick={() => setShowForm(true)} className="mt-5" />
                     </section>
 
                     <InfoCard icon={Clock} title="Orari i punës">
