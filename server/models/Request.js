@@ -14,7 +14,7 @@ const requestSchema = new mongoose.Schema(
             default: 'pending',
         },
     },
-    { timestamps: true },
+    { timestamps: true, toJSON: { virtuals: true } },
 );
 
 export default mongoose.model('Request', requestSchema);

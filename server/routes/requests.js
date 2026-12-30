@@ -46,4 +46,16 @@ router.post('/', requireAuth, async (req, res) => {
     res.status(201).json(request);
 });
 
+router.get('/', requireAuth, async (req, res) => {
+    if (req.auth.role !== 'customer') {
+        return res.status(403).json({ message: 'Vetëm klientët mund të shohin kërkesat e tyre.' });
+    }
+
+    const requests = await Request.find({ customer: req.auth.id })
+        .sort({ createdAt: -1 })
+        .populate('provider', 'name category photo');
+
+    res.json(requests);
+});
+
 export default router;
