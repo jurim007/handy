@@ -5,10 +5,17 @@ import { Link } from 'react-router-dom';
 import { getJson } from '../../../../lib/api';
 import RequestCard from '../../components/RequestCard/RequestCard';
 
+const TABS = [
+    { id: 'all', label: 'Të gjitha', statuses: ['pending', 'accepted', 'rejected', 'cancelled'] },
+    { id: 'active', label: 'Aktive', statuses: ['pending', 'accepted'] },
+    { id: 'closed', label: 'Të përfunduara', statuses: ['rejected', 'cancelled'] },
+];
+
 const Requests = () => {
     const [requests, setRequests] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(false);
+    const [activeTab, setActiveTab] = useState('all');
 
     useEffect(() => {
         getJson('/requests')
@@ -16,6 +23,9 @@ const Requests = () => {
             .catch(() => setError(true))
             .finally(() => setLoading(false));
     }, []);
+
+    const { statuses } = TABS.find((tab) => tab.id === activeTab);
+    const visibleRequests = requests.filter((request) => statuses.includes(request.status));
 
     return (
         <div className="mx-auto w-full max-w-3xl px-4 pb-10 sm:px-6">
@@ -44,13 +54,39 @@ const Requests = () => {
                         </Link>
                     </div>
                 ) : (
-                    <ul className="flex flex-col gap-4">
-                        {requests.map((request) => (
-                            <li key={request.id}>
-                                <RequestCard request={request} />
-                            </li>
-                        ))}
-                    </ul>
+                    <>
+                        <div className="mb-4 flex gap-2">
+                            {TABS.map(({ id, label }) => (
+                                <button
+                                    key={id}
+                                    type="button"
+                                    onClick={() => setActiveTab(id)}
+                                    aria-pressed={activeTab === id}
+                                    className={`rounded-xl px-4 py-2 text-sm font-medium transition-colors ${
+                                        activeTab === id
+                                            ? 'bg-orange-400/15 text-orange-400'
+                                            : 'text-(--color-muted) hover:text-(--color-dark)'
+                                    }`}
+                                >
+                                    {label}
+                                </button>
+                            ))}
+                        </div>
+
+                        {visibleRequests.length === 0 ? (
+                            <p className="rounded-2xl border border-dashed border-gray-300 bg-white/70 p-8 text-center text-(--color-muted)">
+                                Nuk ka kërkesa në këtë listë.
+                            </p>
+                        ) : (
+                            <ul className="flex flex-col gap-4">
+                                {visibleRequests.map((request) => (
+                                    <li key={request.id}>
+                                        <RequestCard request={request} />
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+                    </>
                 ))}
         </div>
     );
