@@ -8,6 +8,11 @@ import requireAuth from '../middleware/requireAuth.js';
 
 const router = express.Router();
 
+const DATE_TIME = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/;
+
+// The Swedish format gives "2027-01-03 10:00:00", which can be compared as text
+const nowInAlbania = () => new Date().toLocaleString('sv-SE', { timeZone: 'Europe/Tirane' });
+
 router.post('/', requireAuth, async (req, res) => {
     if (req.auth.role !== 'customer') {
         return res.status(403).json({ message: 'Vetëm klientët mund të dërgojnë kërkesa.' });
@@ -21,6 +26,11 @@ router.post('/', requireAuth, async (req, res) => {
     }
     if (description.length > 300) {
         return res.status(400).json({ message: 'Përshkrimi është shumë i gjatë.' });
+    }
+
+    const requestedFor = `${date} ${time}`;
+    if (!DATE_TIME.test(requestedFor) || requestedFor <= nowInAlbania()) {
+        return res.status(400).json({ message: 'Zgjidh një datë dhe orë në të ardhmen.' });
     }
 
     const provider =
