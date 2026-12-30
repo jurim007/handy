@@ -1,6 +1,6 @@
 // features/customer/pages/Dashboard/Dashboard.jsx
 import './Dashboard.css';
-import { useAuth } from '../../../auth/AuthContext.jsx';
+import { useAuth } from '../../../auth/useAuth';
 import ProviderCard from '../../components/ProviderCard/ProviderCard';
 import CategoryTiles from '../../components/CategoryTiles/CategoryTiles';
 import FilterBar from '../../components/FilterBar/FilterBar.jsx';

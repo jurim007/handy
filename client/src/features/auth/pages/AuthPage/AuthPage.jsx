@@ -1,6 +1,6 @@
 // features/auth/pages/AuthPage/AuthPage.jsx
 import './AuthPage.css';
-import { useAuth } from '../../AuthContext';
+import { useAuth } from '../../useAuth';
 import { postJson } from '../../../../lib/api';
 
 import HandyLogo from '../../../../assets/logo/handy-logo.png';

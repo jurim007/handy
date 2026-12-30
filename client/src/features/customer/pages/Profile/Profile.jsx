@@ -2,7 +2,7 @@
 import './Profile.css';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../../../auth/AuthContext';
+import { useAuth } from '../../../auth/useAuth';
 import Button from '../../../../components/ui/Button/Button.jsx';
 
 const Profile = () => {
