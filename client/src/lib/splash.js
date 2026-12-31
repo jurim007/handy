@@ -1,4 +1,4 @@
-const APP_THEME_COLOR = '#fdf8f3';
+const APP_THEME_COLOR = '#ffeedd';
 
 let hiding = null;
 

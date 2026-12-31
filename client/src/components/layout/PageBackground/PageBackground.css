@@ -1,149 +1,49 @@
 /* components/layout/PageBackground/PageBackground.css */
+
+/* "fixed" ties the background to the screen, so it stays in the same place on every page.
+   100lvh keeps it still when the phone's address bar hides or the keyboard opens. */
 .page-background {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100lvh;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    background: linear-gradient(#ffeedd, #fff9f3 45%);
 }
 
-.bottom-wave {
-  position: absolute;
-  left: -100px;
-  bottom: 0%;
-  max-width: none;
-  width: 190%;
-  height: auto;
-  z-index: 0;
-  opacity: 0.13;
-  pointer-events: none;
-  user-select: none;
+.background-sun {
+    position: absolute;
+    top: 9%;
+    right: 9%;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #ffd9b8;
+    box-shadow:
+        0 0 0 26px rgb(255 217 184 / 0.4),
+        0 0 0 60px rgb(255 217 184 / 0.22);
 }
 
-.bottom-wave-2 {
-  position: absolute;
-  left: -80px;
-  bottom: 0%;
-  max-width: none;
-  width: 170%;
-  height: auto;
-  z-index: 0;
-  opacity: 0.15;
-  pointer-events: none;
-  user-select: none;
+.background-town {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    /* The picture is 1600 x 700, so 43.75vw is its full height: wide screens don't cut the mountains */
+    height: max(62%, 43.75vw);
+    object-fit: cover;
+    object-position: bottom;
+
+    /* Pale enough to read the titles that scroll over it */
+    opacity: 0.6;
 }
 
-.background-decoration {
-  position: absolute;
-  z-index: 0;
-  pointer-events: none;
-  user-select: none;
-  opacity: 0.15;
-}
-
-.wrench-decoration {
-  width: 60px;
-  top: 4%;
-  left: 16%;
-}
-
-.house-decoration {
-  width: 80px;
-  top: 25%;
-  right: -6%;
-  rotate: 22deg;
-}
-
-.blob-1-decoration {
-  width: 250px;
-  top: 0%;
-  right: -28%;
-}
-
-.blob-2-decoration {
-  width: 300px;
-  top: 8%;
-  left: -42%;
-}
-
-/* ============================
-   TABLET — md (768px+)
-   ============================ */
 @media (min-width: 768px) {
-  .wrench-decoration {
-    width: 90px;
-    top: 52%;
-    left: 2%;
-  }
-
-  .house-decoration {
-    width: 100px;
-    top: 62%;
-    right: -4%;
-  }
-
-  .blob-1-decoration {
-    width: 420px;
-    top: -5%;
-    right: -24%;
-  }
-
-  .blob-2-decoration {
-    width: 500px;
-    top: 0%;
-    left: -34%;
-  }
-
-  .bottom-wave {
-    width: 120%;
-    left: -5px;
-    bottom: -8%;
-  }
-
-  .bottom-wave-2 {
-    width: 100%;
-    left: 0;
-    bottom: -5%;
-  }
-}
-
-/* ============================
-   DESKTOP — lg (1024px+)
-   ============================ */
-@media (min-width: 1024px) {
-  .wrench-decoration {
-    width: 160px;
-    top: 22%;
-    left: 16%;
-  }
-
-  .house-decoration {
-    width: 140px;
-    top: 18%;
-    right: 20%;
-  }
-
-  .blob-1-decoration {
-    width: 720px;
-    top: -10%;
-    right: -18%;
-  }
-
-  .blob-2-decoration {
-    width: 920px;
-    top: -2%;
-    left: -28%;
-  }
-
-  .bottom-wave {
-    width: 100%;
-    left: 0;
-    bottom: -20%;
-  }
-
-  .bottom-wave-2 {
-    width: 100%;
-    left: 0;
-    bottom: -8%;
-  }
+    .background-sun {
+        width: 110px;
+        height: 110px;
+    }
 }
