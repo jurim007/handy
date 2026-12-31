@@ -1,4 +1,5 @@
 // components/ui/Dropdown/Dropdown.jsx
+import { useId } from "react";
 import "./Dropdown.css";
 import Label from "../Label/Label.jsx";
 
@@ -11,13 +12,14 @@ function Dropdown({
                       placeholder = "Zgjidh",
                       required,
                   }) {
+    const id = useId();
     const items = options.map((o) =>
         typeof o === "string" ? {value: o, label: o} : o
     );
 
     return (
         <div>
-            {label && <Label>{label}</Label>}
+            {label && <Label htmlFor={id}>{label}</Label>}
             <div className="relative flex items-center">
                 {Icon && (
                     <Icon
@@ -26,6 +28,7 @@ function Dropdown({
                     />
                 )}
                 <select
+                    id={id}
                     value={value}
                     onChange={onChange}
                     required={required}
