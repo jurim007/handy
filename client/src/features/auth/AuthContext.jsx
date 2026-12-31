@@ -15,13 +15,15 @@ export const AuthProvider = ({ children }) => {
 
     const login = (user) => setUser(user);
 
+    const updateUser = (user) => setUser(user);
+
     const logout = async () => {
         await postJson('/auth/logout');
         setUser(null);
     };
 
     return (
-        <AuthContext.Provider value={{ user, loading, login, logout }}>
+        <AuthContext.Provider value={{ user, loading, login, updateUser, logout }}>
             {children}
         </AuthContext.Provider>
     );
