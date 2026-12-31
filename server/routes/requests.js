@@ -68,6 +68,44 @@ router.get('/', requireAuth, async (req, res) => {
     res.json(requests);
 });
 
+router.get('/received', requireAuth, async (req, res) => {
+    const provider = await Provider.findOne({ user: req.auth.id });
+    if (!provider) {
+        return res.status(403).json({ message: 'Vetëm ofruesit mund të shohin këto kërkesa.' });
+    }
+
+    const requests = await Request.find({ provider: provider.id })
+        .sort({ createdAt: -1 })
+        .populate('customer', 'name');
+
+    res.json(requests);
+});
+
+router.patch('/:id/answer', requireAuth, async (req, res) => {
+    const { status } = req.body;
+    if (status !== 'accepted' && status !== 'rejected') {
+        return res.status(400).json({ message: 'Përgjigjja nuk është e vlefshme.' });
+    }
+
+    const provider = await Provider.findOne({ user: req.auth.id });
+    const request =
+        provider &&
+        mongoose.isValidObjectId(req.params.id) &&
+        (await Request.findOne({ _id: req.params.id, provider: provider.id }));
+    if (!request) {
+        return res.status(404).json({ message: 'Kërkesa nuk u gjet.' });
+    }
+
+    if (request.status !== 'pending') {
+        return res.status(409).json({ message: 'Kjo kërkesë nuk është më në pritje.' });
+    }
+
+    request.status = status;
+    await request.save();
+
+    res.json({ id: request.id, status: request.status });
+});
+
 router.patch('/:id/cancel', requireAuth, async (req, res) => {
     const request =
         mongoose.isValidObjectId(req.params.id) &&
