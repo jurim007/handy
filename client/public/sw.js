@@ -1,5 +1,5 @@
 // Change this name when offline.html or the icon changes, so phones save the new files
-const CACHE = 'handy-offline-v1';
+const CACHE = 'handy-offline-v2';
 const OFFLINE_PAGE = '/offline.html';
 
 self.addEventListener('install', (event) => {

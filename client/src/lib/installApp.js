@@ -17,7 +17,10 @@ export const isAppleDevice = () =>
 
 export const shouldAskToInstall = () => {
     const isPhoneOrTablet = window.matchMedia('(pointer: coarse) and (max-width: 1400px)').matches;
-    const isInstalledApp = window.matchMedia('(display-mode: standalone)').matches;
+    // Android opens the installed app in full screen, iPhones open it as "standalone"
+    const isInstalledApp = window.matchMedia(
+        '(display-mode: fullscreen) or (display-mode: standalone)',
+    ).matches;
 
     return (
         isPhoneOrTablet &&
