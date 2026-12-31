@@ -68,4 +68,22 @@ router.get('/', requireAuth, async (req, res) => {
     res.json(requests);
 });
 
+router.patch('/:id/cancel', requireAuth, async (req, res) => {
+    const request =
+        mongoose.isValidObjectId(req.params.id) &&
+        (await Request.findOne({ _id: req.params.id, customer: req.auth.id }));
+    if (!request) {
+        return res.status(404).json({ message: 'Kërkesa nuk u gjet.' });
+    }
+
+    if (request.status !== 'pending' && request.status !== 'accepted') {
+        return res.status(409).json({ message: 'Kjo kërkesë nuk mund të anulohet më.' });
+    }
+
+    request.status = 'cancelled';
+    await request.save();
+
+    res.json({ id: request.id, status: request.status });
+});
+
 export default router;
