@@ -4,6 +4,7 @@ import { getJson } from '../../../../lib/api';
 import { useAuth } from '../../../auth/useAuth';
 import ProviderCard from '../../components/ProviderCard/ProviderCard';
 import CategoryTiles from '../../components/CategoryTiles/CategoryTiles';
+import ReviewReminder from '../../components/ReviewReminder/ReviewReminder';
 import FilterBar from '../../components/FilterBar/FilterBar.jsx';
 import { useEffect, useState } from 'react';
 
@@ -58,6 +59,8 @@ const Dashboard = () => {
                     Çfarë shërbimi ju duhet sot?
                 </p>
             </section>
+
+            <ReviewReminder />
 
             <CategoryTiles selectedCategory={selectedCategory} onSelect={setSelectedCategory} />
 

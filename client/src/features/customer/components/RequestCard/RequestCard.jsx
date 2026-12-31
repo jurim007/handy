@@ -3,11 +3,13 @@ import { CalendarDays, Clock, Phone } from 'lucide-react';
 import { CATEGORIES } from '../../../../constants/categories';
 import { REQUEST_STATUS } from '../../../../constants/requestStatus';
 import { formatDate } from '../../../../lib/formatDate';
+import Stars from '../../../../components/ui/Stars/Stars';
 import CancelRequest from '../CancelRequest/CancelRequest';
+import ReviewForm from '../ReviewForm/ReviewForm';
 import ProfilePhoto from '../../../../components/ui/ProfilePhoto/ProfilePhoto';
 
-const RequestCard = ({ request, onCancelled }) => {
-    const { id, provider, description, date, time, status } = request;
+const RequestCard = ({ request, onCancelled, onReviewed }) => {
+    const { id, provider, description, date, time, status, review } = request;
 
     // The provider is null when their account no longer exists
     const name = provider?.name ?? 'Ofrues i fshirë';
@@ -59,6 +61,19 @@ const RequestCard = ({ request, onCancelled }) => {
                         <Phone size={18} aria-hidden="true" />
                         Telefono {phone}
                     </a>
+                )}
+
+                {status === 'completed' && provider && !review && (
+                    <ReviewForm requestId={id} onReviewed={onReviewed} />
+                )}
+
+                {review && (
+                    <div className="mt-3 text-sm">
+                        <Stars rating={review.rating} />
+                        {review.comment && (
+                            <p className="mt-1 wrap-break-word">{review.comment}</p>
+                        )}
+                    </div>
                 )}
 
                 {canCancel && <CancelRequest requestId={id} onCancelled={onCancelled} />}

@@ -2,14 +2,15 @@
 import './Requests.css';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { REQUEST_STATUS } from '../../../../constants/requestStatus';
 import { getJson } from '../../../../lib/api';
 import Tabs from '../../../../components/ui/Tabs/Tabs';
 import RequestCard from '../../components/RequestCard/RequestCard';
 
 const TABS = [
-    { id: 'all', label: 'Të gjitha', statuses: ['pending', 'accepted', 'rejected', 'cancelled'] },
+    { id: 'all', label: 'Të gjitha', statuses: Object.keys(REQUEST_STATUS) },
     { id: 'active', label: 'Aktive', statuses: ['pending', 'accepted'] },
-    { id: 'closed', label: 'Të përfunduara', statuses: ['rejected', 'cancelled'] },
+    { id: 'closed', label: 'Të përfunduara', statuses: ['completed', 'rejected', 'cancelled'] },
 ];
 
 const Requests = () => {
@@ -25,11 +26,9 @@ const Requests = () => {
             .finally(() => setLoading(false));
     }, []);
 
-    const markAsCancelled = (id) =>
+    const updateRequest = (id, changes) =>
         setRequests((current) =>
-            current.map((request) =>
-                request.id === id ? { ...request, status: 'cancelled' } : request,
-            ),
+            current.map((request) => (request.id === id ? { ...request, ...changes } : request)),
         );
 
     const { statuses } = TABS.find((tab) => tab.id === activeTab);
@@ -75,7 +74,8 @@ const Requests = () => {
                                     <li key={request.id}>
                                         <RequestCard
                                             request={request}
-                                            onCancelled={markAsCancelled}
+                                            onCancelled={(id) => updateRequest(id, { status: 'cancelled' })}
+                                            onReviewed={(id, review) => updateRequest(id, { review })}
                                         />
                                     </li>
                                 ))}

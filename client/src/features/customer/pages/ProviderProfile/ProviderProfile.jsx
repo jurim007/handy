@@ -9,6 +9,7 @@ import Button from '../../../../components/ui/Button/Button.jsx';
 import ProfilePhoto from '../../../../components/ui/ProfilePhoto/ProfilePhoto';
 import RequestForm from '../../components/RequestForm/RequestForm.jsx';
 import InfoCard from '../../components/InfoCard/InfoCard.jsx';
+import ReviewList from '../../components/ReviewList/ReviewList';
 
 const DAYS = ['Hën', 'Mar', 'Mër', 'Enj', 'Pre', 'Sht', 'Die'];
 
@@ -127,7 +128,7 @@ const ProviderProfile = () => {
                                                 {rating}
                                             </span>
                                             {ratingCount != null && (
-                                                <span>({ratingCount} vlerësime)</span>
+                                                <span>({ratingCount} {ratingCount === 1 ? 'vlerësim' : 'vlerësime'})</span>
                                             )}
                                         </li>
                                     )}
@@ -170,6 +171,10 @@ const ProviderProfile = () => {
                                 <Chip key={service}>{service}</Chip>
                             ))}
                         </div>
+                    </InfoCard>
+
+                    <InfoCard icon={Star} title="Vlerësimet">
+                        <ReviewList providerId={id} />
                     </InfoCard>
                 </div>
 
