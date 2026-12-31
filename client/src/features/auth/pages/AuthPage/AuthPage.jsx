@@ -78,7 +78,7 @@ const AuthPage = ({ role }) => {
             }
             const { user } = await postJson('/auth/login', { phone, password });
             login(user);
-            if (user.role === 'customer') navigate('/customer/dashboard');
+            navigate(`/${user.role}/dashboard`);
         } catch (err) {
             setError(err.message);
         }
