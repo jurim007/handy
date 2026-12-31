@@ -34,35 +34,30 @@ const RoleSelect = () => {
 
             <div className="role-content px-4 py-6 max-w-6xl mx-auto">
                 <div className="flex justify-center">
-                    <img className="h-30 md:h-35 lg:h-60" src={HandyLogo} alt="Handy Logo" />
+                    <img className="h-30 md:h-36 lg:h-44" src={HandyLogo} alt="Handy Logo" />
                 </div>
 
-                <section className="text-center mb-8 md:mb-10 mt-3">
-                    <h1 className="text-4xl lg:text-6xl font-bold mb-2 leading-tight">
+                <section className="text-center mt-3 mb-8 md:mb-10">
+                    <h1 className="mb-2 text-4xl leading-tight font-bold lg:text-5xl">
                         Si dëshironi të
-                        <br />
-                        përdorni Handy?
+                        <br className="md:hidden" /> përdorni Handy?
                     </h1>
-                    <p className="text-base md:text-xl lg:text-2xl text-gray-600">
-                        Zgjidhni rolin tuaj për të vazhduar
+                    <p className="text-base text-balance text-gray-600 md:text-xl">
+                        Punëtorë për çdo punë në shtëpi, kudo në Shqipëri
                     </p>
                 </section>
 
-                <section className="flex flex-col items-center xl:flex-row justify-center gap-6 md:gap-8 xl:gap-10">
+                <section className="mx-auto grid gap-5 md:max-w-130 md:gap-6 lg:max-w-5xl lg:grid-cols-2 lg:gap-8">
                     <Link
                         to="/customer/login"
-                        className="group role-card relative cursor-pointer w-full md:max-w-130 lg:max-w-170 xl:max-w-130 flex items-center rounded-2xl border border-orange-200 bg-[#fde3cf] shadow-[0_8px_24px_rgba(255,122,26,0.15)] transition-shadow hover:shadow-[0_10px_28px_rgba(255,122,26,0.25)] overflow-hidden"
+                        className="group relative flex items-center overflow-hidden rounded-3xl bg-[#fde3cf] shadow-[0_8px_24px_rgba(255,122,26,0.15)] transition duration-300 hover:scale-103 hover:shadow-[0_0_44px_rgba(255,122,26,0.5)] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-orange-500 active:scale-98 motion-reduce:transition-none"
                     >
-                        <img
-                            className="w-36 h-36 sm:w-45 sm:h-45 md:w-50 md:h-50 lg:w-60 lg:h-60 object-contain shrink-0"
-                            src={Customer}
-                            alt="Customer"
-                        />
-                        <div className="flex-1 min-w-0 p-3 md:p-4 lg:p-6 pl-0 pr-14 md:pr-16">
-                            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-3xl font-bold mb-1 md:mb-2">
+                        <img className="h-36 w-34 object-contain object-bottom md:h-48 md:w-46 shrink-0 self-end" src={Customer} alt="" />
+                        <div className="min-w-0 flex-1 py-4 pr-14 pl-4 md:pr-18 md:pl-6">
+                            <h2 className="mb-1 text-xl leading-tight font-bold md:mb-2 md:text-3xl">
                                 Jam klient
                             </h2>
-                            <p className="text-sm md:text-lg lg:text-xl xl:text-base text-gray-600">
+                            <p className="text-sm text-gray-600 md:text-lg md:leading-snug">
                                 Gjej ofrues shërbimi për nevojat e tua
                             </p>
                         </div>
@@ -71,19 +66,15 @@ const RoleSelect = () => {
 
                     <Link
                         to="/provider/login"
-                        className="group role-card relative cursor-pointer w-full md:max-w-130 lg:max-w-170 xl:max-w-130 flex items-center rounded-2xl border border-blue-100 bg-[#eaf0f8] shadow-[0_8px_24px_rgba(30,42,56,0.08)] transition-shadow hover:shadow-[0_10px_28px_rgba(30,42,56,0.14)] overflow-hidden"
+                        className="group relative flex items-center overflow-hidden rounded-3xl bg-[#e3ecf7] shadow-[0_8px_24px_rgba(30,42,56,0.08)] transition duration-300 hover:scale-103 hover:shadow-[0_0_44px_rgba(74,124,196,0.45)] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-orange-500 active:scale-98 motion-reduce:transition-none"
                     >
-                        <img
-                            className="w-36 h-36 sm:w-45 sm:h-45 md:w-50 md:h-50 lg:w-60 lg:h-60 object-contain shrink-0"
-                            src={Provider}
-                            alt="Provider"
-                        />
-                        <div className="flex-1 min-w-0 p-3 md:p-4 lg:p-6 pl-0 pr-14 md:pr-16">
-                            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-3xl font-bold mb-1 md:mb-2">
+                        <img className="h-36 w-34 object-contain object-bottom md:h-48 md:w-46 shrink-0 self-end" src={Provider} alt="" />
+                        <div className="min-w-0 flex-1 py-4 pr-14 pl-4 md:pr-18 md:pl-6">
+                            <h2 className="mb-1 text-xl leading-tight font-bold md:mb-2 md:text-3xl">
                                 Jam ofrues shërbimi
                             </h2>
-                            <p className="text-sm md:text-lg lg:text-xl xl:text-base text-gray-600">
-                                Rregjistrohu dhe merr kërkesa nga klientë
+                            <p className="text-sm text-gray-600 md:text-lg md:leading-snug">
+                                Regjistrohu dhe merr kërkesa nga klientët
                             </p>
                         </div>
                         <GoCircle />
