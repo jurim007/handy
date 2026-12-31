@@ -51,6 +51,9 @@ router.post('/', requireAuth, async (req, res) => {
     if (!provider) {
         return res.status(404).json({ message: 'Punëtori nuk u gjet.' });
     }
+    if (!provider.available) {
+        return res.status(409).json({ message: 'Ky ofrues nuk merr kërkesa tani.' });
+    }
 
     const customer = await User.findById(req.auth.id);
     if (!customer) {

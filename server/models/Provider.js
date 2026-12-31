@@ -11,7 +11,7 @@ const providerSchema = new mongoose.Schema(
         rating: Number,
         ratingCount: Number,
         experienceYears: Number,
-        available: Boolean,
+        available: { type: Boolean, default: true },
         about: String,
         services: [String],
         serviceArea: [String],
