@@ -1,5 +1,6 @@
 // app/router.jsx
 import { createBrowserRouter } from 'react-router-dom';
+import GuestRoute from '../features/auth/GuestRoute';
 import ProtectedRoute from '../features/auth/ProtectedRoute';
 import AppLayout from '../components/layout/AppLayout/AppLayout';
 import { CUSTOMER_NAV, PROVIDER_NAV } from '../constants/navigation';
@@ -15,16 +16,12 @@ import ProviderAccount from '../features/provider/pages/Profile/Profile';
 
 const router = createBrowserRouter([
     {
-        path: '/',
-        element: <RoleSelect />,
-    },
-    {
-        path: '/customer/login',
-        element: <AuthPage role="customer" />,
-    },
-    {
-        path: '/provider/login',
-        element: <AuthPage role="provider" />,
+        element: <GuestRoute />,
+        children: [
+            { path: '/', element: <RoleSelect /> },
+            { path: '/customer/login', element: <AuthPage role="customer" /> },
+            { path: '/provider/login', element: <AuthPage role="provider" /> },
+        ],
     },
 
     {
