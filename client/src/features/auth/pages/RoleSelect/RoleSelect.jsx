@@ -2,6 +2,7 @@
 import './RoleSelect.css';
 import { Link } from 'react-router-dom';
 import PageBackground from '../../../../components/layout/PageBackground/PageBackground';
+import InstallPrompt from '../../components/InstallPrompt/InstallPrompt';
 
 import HandyLogo from '../../../../assets/logo/handy-logo.svg';
 import Customer from '../../../../assets/images/customer.webp';
@@ -29,6 +30,7 @@ const RoleSelect = () => {
     return (
         <div className="role-page">
             <PageBackground />
+            <InstallPrompt />
 
             <div className="role-content px-4 py-6 max-w-6xl mx-auto">
                 <div className="flex justify-center">
