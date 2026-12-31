@@ -10,7 +10,19 @@
   overflow: hidden;
 }
 
-.form-content {
-  position: relative;
-  z-index: 2;
+/* The person rises from behind the form, which is drawn on top */
+.auth-person {
+  animation: auth-person-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes auth-person-rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-person {
+    animation: none;
+  }
 }
