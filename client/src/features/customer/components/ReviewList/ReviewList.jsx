@@ -23,13 +23,25 @@ const ReviewList = ({ providerId }) => {
     return (
         <ul className="flex flex-col gap-4">
             {reviews.map((review) => (
-                <li key={review.id} className="border-b border-gray-100 pb-4 last:border-0 last:pb-0">
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                        <span className="font-semibold text-(--color-dark)">{review.name}</span>
-                        <Stars rating={review.rating} />
-                        <span className="text-xs">{formatDate(review.createdAt.slice(0, 10))}</span>
+                <li key={review.id} className="flex gap-3">
+                    <span
+                        aria-hidden="true"
+                        className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-orange-400/15 font-bold text-orange-600"
+                    >
+                        {review.name[0].toUpperCase()}
+                    </span>
+                    <div className="min-w-0 flex-1 rounded-2xl rounded-tl-none bg-orange-50 px-4 py-3">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                            <span className="font-semibold text-(--color-dark)">{review.name}</span>
+                            <Stars rating={review.rating} />
+                            <span className="text-xs">
+                                {formatDate(review.createdAt.slice(0, 10))}
+                            </span>
+                        </div>
+                        {review.comment && (
+                            <p className="mt-1 text-sm wrap-break-word">{review.comment}</p>
+                        )}
                     </div>
-                    {review.comment && <p className="mt-1 wrap-break-word">{review.comment}</p>}
                 </li>
             ))}
         </ul>
