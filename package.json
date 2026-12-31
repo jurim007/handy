@@ -1,0 +1,13 @@
+{
+  "name": "handy",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "npm ci --prefix client --include=dev && npm run build --prefix client && npm ci --prefix server",
+    "start": "node server/index.js"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}
