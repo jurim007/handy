@@ -3,10 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#fdf8f3" />
+    <meta
+      name="description"
+      content="Gjej punëtorë për shërbime në shtëpi, kudo në Shqipëri."
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Handy</title>
+    <!-- These styles are here so the splash screen shows before the app's CSS arrives -->
+    <style>
+      #splash {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        place-items: center;
+        background-color: #fdf8f3;
+      }
+    </style>
   </head>
   <body>
+    <div id="splash">
+      <img src="/src/assets/logo/handy-logo.webp" alt="Handy" width="160" height="160" />
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

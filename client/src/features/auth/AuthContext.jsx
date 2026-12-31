@@ -13,6 +13,11 @@ export const AuthProvider = ({ children }) => {
             .finally(() => setLoading(false));
     }, []);
 
+    // The splash screen is in index.html and covers the app until we know who is logged in
+    useEffect(() => {
+        if (!loading) document.getElementById('splash')?.remove();
+    }, [loading]);
+
     const login = (user) => setUser(user);
 
     const updateUser = (user) => setUser(user);

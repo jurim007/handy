@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="sq">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Handy</title>
+    <style>
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 24px;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        text-align: center;
+        color: #1e2a38;
+        background-color: #fdf8f3;
+      }
+
+      img {
+        border-radius: 24px;
+      }
+
+      button {
+        padding: 10px 32px;
+        border: 0;
+        border-radius: 8px;
+        font-size: 16px;
+        color: white;
+        background-color: #ff6a00;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <img src="/icons/icon-192.png" alt="" width="96" height="96" />
+    <h1>Nuk ka internet</h1>
+    <p>Kontrollo lidhjen dhe provo përsëri.</p>
+    <button type="button" onclick="location.reload()">Provo përsëri</button>
+  </body>
+</html>
