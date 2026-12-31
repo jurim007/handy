@@ -127,6 +127,32 @@ router.patch('/:id/answer', requireAuth, async (req, res) => {
     res.json(forProvider(request));
 });
 
+router.patch('/:id/complete', requireAuth, async (req, res) => {
+    const provider = await Provider.findOne({ user: req.auth.id });
+    const request =
+        provider &&
+        mongoose.isValidObjectId(req.params.id) &&
+        (await Request.findOne({ _id: req.params.id, provider: provider.id }));
+    if (!request) {
+        return res.status(404).json({ message: 'Kërkesa nuk u gjet.' });
+    }
+
+    if (request.status !== 'accepted') {
+        return res.status(409).json({ message: 'Vetëm një kërkesë e pranuar mund të përfundohet.' });
+    }
+
+    const today = nowInAlbania().slice(0, 10);
+    if (request.date > today) {
+        return res.status(409).json({ message: 'Dita e punës nuk ka ardhur ende.' });
+    }
+
+    request.status = 'completed';
+    await request.save();
+    await request.populate('customer', 'name phone');
+
+    res.json(forProvider(request));
+});
+
 router.patch('/:id/cancel', requireAuth, async (req, res) => {
     const request =
         mongoose.isValidObjectId(req.params.id) &&

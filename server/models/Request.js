@@ -10,7 +10,7 @@ const requestSchema = new mongoose.Schema(
         time: { type: String, required: true },
         status: {
             type: String,
-            enum: ['pending', 'accepted', 'rejected', 'cancelled'],
+            enum: ['pending', 'accepted', 'rejected', 'cancelled', 'completed'],
             default: 'pending',
         },
     },
