@@ -60,6 +60,11 @@
         animation: none;
       }
 
+      /* Android already shows our logo when it opens the installed app, so we only fade the orange */
+      .android-app #splash svg {
+        display: none;
+      }
+
       @media (prefers-reduced-motion: reduce) {
         #splash [pathLength] {
           animation: none;
@@ -67,6 +72,14 @@
       }
     </style>
     <script>
+      const isAndroidApp =
+        /Android/.test(navigator.userAgent) &&
+        matchMedia('(display-mode: standalone) or (display-mode: fullscreen)').matches;
+
+      if (isAndroidApp) {
+        document.documentElement.classList.add('android-app');
+      }
+
       if (sessionStorage.getItem('handy-splash-seen')) {
         document.documentElement.classList.add('splash-seen');
         document.querySelector('meta[name="theme-color"]').content = '#fdf8f3';

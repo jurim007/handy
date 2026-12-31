@@ -27,7 +27,7 @@ body {
     color: var(--color-dark);
     background-color: #fdf8f3;
 
-    /* Keeps the page below the camera when the installed app is full screen */
+    /* Keeps the page below the camera on phones where it fills the whole screen */
     padding-top: env(safe-area-inset-top);
 
     -webkit-font-smoothing: antialiased;

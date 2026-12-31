@@ -12,8 +12,12 @@ const waitThenRemove = async () => {
     // index.html reads this, so a refresh in the same tab doesn't draw the logo again
     sessionStorage.setItem('handy-splash-seen', 'yes');
 
-    // The slow fade after the drawing keeps the change from orange to the light page soft
-    const fade = lines.length ? { duration: 900, delay: 400 } : { duration: 300 };
+    // The slow fade keeps the change from orange to the light page soft.
+    // After a refresh the splash screen is already light, so it can be quick.
+    const isRefresh = document.documentElement.classList.contains('splash-seen');
+    const fade = isRefresh
+        ? { duration: 300 }
+        : { duration: 900, delay: lines.length ? 400 : 0 };
     await splash.animate({ opacity: 0 }, { ...fade, easing: 'ease-in-out', fill: 'forwards' })
         .finished;
 
