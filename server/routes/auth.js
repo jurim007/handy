@@ -24,6 +24,10 @@ router.post('/register', async (req, res) => {
         return res.status(400).json({ message: 'Plotëso të gjitha fushat.' });
     }
 
+    if (role !== 'provider' && (!address || !city)) {
+        return res.status(400).json({ message: 'Plotëso adresën dhe qytetin.' });
+    }
+
     if (role === 'provider') {
         const complete =
             category &&
@@ -47,6 +51,7 @@ router.post('/register', async (req, res) => {
         name,
         phone,
         address,
+        city,
         passwordHash,
         role: role === 'provider' ? 'provider' : 'customer',
     });
