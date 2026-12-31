@@ -3,9 +3,9 @@ import './RoleSelect.css';
 import { Link } from 'react-router-dom';
 import PageBackground from '../../../../components/layout/PageBackground/PageBackground';
 
-import HandyLogo from '../../../../assets/logo/handy-logo.png';
-import Customer from '../../../../assets/images/customer.png';
-import Provider from '../../../../assets/images/provider.png';
+import HandyLogo from '../../../../assets/logo/handy-logo.webp';
+import Customer from '../../../../assets/images/customer.webp';
+import Provider from '../../../../assets/images/provider.webp';
 
 const GoCircle = () => (
     <span className="go-circle absolute right-4 bottom-4 md:right-5 md:bottom-5 w-9 h-9 md:w-11 md:h-11 rounded-full bg-[#ff7a1a] grid place-items-center shadow-[0_4px_12px_rgba(255,122,26,0.35)] transition-transform duration-150 group-hover:scale-110 shrink-0">

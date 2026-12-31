@@ -3,7 +3,7 @@ import './AuthPage.css';
 import { useAuth } from '../../useAuth';
 import { postJson } from '../../../../lib/api';
 
-import HandyLogo from '../../../../assets/logo/handy-logo.png';
+import HandyLogo from '../../../../assets/logo/handy-logo.webp';
 
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';

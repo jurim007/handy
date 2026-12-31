@@ -3,9 +3,9 @@ import './Header.css';
 import { NavLink, Link } from 'react-router-dom';
 import { useAuth } from '../../../features/auth/useAuth';
 
-import HandyLogo from '../../../assets/logo/handy-logo.png';
-import HandyIcon from '../../../assets/logo/logo-icon.png';
-import HandyText from '../../../assets/logo/logo-text.png';
+import HandyLogo from '../../../assets/logo/handy-logo.webp';
+import HandyIcon from '../../../assets/logo/logo-icon.webp';
+import HandyText from '../../../assets/logo/logo-text.webp';
 
 const Header = ({ navItems }) => {
     const topNavItems = navItems.filter((item) => !item.mobileOnly);
