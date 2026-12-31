@@ -22,3 +22,19 @@ export const CUSTOMER_NAV = [
     mobileOnly: true,
   },
 ];
+
+export const PROVIDER_NAV = [
+  {
+    to: "/provider/dashboard",
+    label: "Kryesore",
+    shortLabel: "Kryesore",
+    icon: House,
+  },
+  {
+    to: "/provider/profile",
+    label: "Profili",
+    shortLabel: "Profili",
+    icon: User,
+    mobileOnly: true,
+  },
+];
