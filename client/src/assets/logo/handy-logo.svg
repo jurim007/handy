@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Handy">
+  <g id="logo-icon" stroke="#fc461c" stroke-width="56">
+    <path id="logo-house" d="M892.5 717V390Q892.5 366 874 350.5L651 165.5Q626.5 145.5 602 165.5L379 350.5Q361 366 361 390V645A72.5 72.5 0 0 0 506 645V445" />
+    <path id="logo-bar" stroke-width="53" d="M506 632Q506 575.5 558 575.5H748" />
+    <path id="logo-post" d="M748 445V717" />
+  </g>
+  <g id="logo-text" stroke="#191f28" stroke-width="41">
+    <path id="logo-h" d="M115 836V1041M280 836V1041M115 936H280" />
+    <g id="logo-a">
+      <ellipse cx="430.5" cy="973" rx="73" ry="72" stroke-width="37" />
+      <path d="M508 907V1041" stroke-width="39" />
+    </g>
+    <path id="logo-n" d="M588 1041V967A66.25 66 0 0 1 720.5 967V1041" />
+    <g id="logo-d">
+      <ellipse cx="865.5" cy="973" rx="73" ry="72" stroke-width="37" />
+      <path d="M943 836V1041" />
+    </g>
+    <path id="logo-y" d="M1016.5 907L1084 1048M1151 907L1061 1105" />
+  </g>
+</svg>

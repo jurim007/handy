@@ -3,7 +3,7 @@ import './RoleSelect.css';
 import { Link } from 'react-router-dom';
 import PageBackground from '../../../../components/layout/PageBackground/PageBackground';
 
-import HandyLogo from '../../../../assets/logo/handy-logo.webp';
+import HandyLogo from '../../../../assets/logo/handy-logo.svg';
 import Customer from '../../../../assets/images/customer.webp';
 import Provider from '../../../../assets/images/provider.webp';
 
