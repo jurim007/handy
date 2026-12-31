@@ -15,3 +15,5 @@ export const postJson = (path, body) =>
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
     });
+
+export const patchJson = (path) => request(path, { method: 'PATCH' });

@@ -24,6 +24,13 @@ const Requests = () => {
             .finally(() => setLoading(false));
     }, []);
 
+    const markAsCancelled = (id) =>
+        setRequests((current) =>
+            current.map((request) =>
+                request.id === id ? { ...request, status: 'cancelled' } : request,
+            ),
+        );
+
     const { statuses } = TABS.find((tab) => tab.id === activeTab);
     const visibleRequests = requests.filter((request) => statuses.includes(request.status));
 
@@ -81,7 +88,10 @@ const Requests = () => {
                             <ul className="flex flex-col gap-4">
                                 {visibleRequests.map((request) => (
                                     <li key={request.id}>
-                                        <RequestCard request={request} />
+                                        <RequestCard
+                                            request={request}
+                                            onCancelled={markAsCancelled}
+                                        />
                                     </li>
                                 ))}
                             </ul>

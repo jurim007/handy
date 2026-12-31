@@ -2,6 +2,7 @@
 import { CalendarDays, Clock } from 'lucide-react';
 import { CATEGORIES } from '../../../../constants/categories';
 import { REQUEST_STATUS } from '../../../../constants/requestStatus';
+import CancelRequest from '../CancelRequest/CancelRequest';
 import ProviderPhoto from '../ProviderPhoto/ProviderPhoto';
 
 // Browsers do not always support Albanian dates, so the month names are written here
@@ -12,13 +13,14 @@ const formatDate = (date) => {
     return `${day} ${MONTHS[month - 1]} ${year}`;
 };
 
-const RequestCard = ({ request }) => {
-    const { provider, description, date, time, status } = request;
+const RequestCard = ({ request, onCancelled }) => {
+    const { id, provider, description, date, time, status } = request;
 
     // The provider is null when their account no longer exists
     const name = provider?.name ?? 'Ofrues i fshirë';
     const categoryInfo = CATEGORIES.find((c) => c.id === provider?.category);
     const statusInfo = REQUEST_STATUS[status];
+    const canCancel = status === 'pending' || status === 'accepted';
 
     return (
         <article className="flex gap-4 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
@@ -54,6 +56,8 @@ const RequestCard = ({ request }) => {
                         {time}
                     </span>
                 </div>
+
+                {canCancel && <CancelRequest requestId={id} onCancelled={onCancelled} />}
             </div>
         </article>
     );
