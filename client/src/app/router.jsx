@@ -8,9 +8,10 @@ import RoleSelect from '../features/auth/pages/RoleSelect/RoleSelect';
 import AuthPage from '../features/auth/pages/AuthPage/AuthPage';
 import CustomerDashboard from '../features/customer/pages/Dashboard/Dashboard';
 import ProviderProfile from '../features/customer/pages/ProviderProfile/ProviderProfile';
-import Profile from '../features/customer/pages/Profile/Profile';
+import CustomerProfile from '../features/customer/pages/Profile/Profile';
 import Requests from '../features/customer/pages/Requests/Requests';
 import ProviderDashboard from '../features/provider/pages/Dashboard/Dashboard';
+import ProviderAccount from '../features/provider/pages/Profile/Profile';
 
 const router = createBrowserRouter([
     {
@@ -35,7 +36,7 @@ const router = createBrowserRouter([
                 children: [
                     { path: 'dashboard', element: <CustomerDashboard /> },
                     { path: 'requests', element: <Requests /> },
-                    { path: 'profile', element: <Profile /> },
+                    { path: 'profile', element: <CustomerProfile /> },
                     { path: 'provider/:id', element: <ProviderProfile /> },
                 ],
             },
@@ -50,7 +51,7 @@ const router = createBrowserRouter([
                 element: <AppLayout navItems={PROVIDER_NAV} />,
                 children: [
                     { path: 'dashboard', element: <ProviderDashboard /> },
-                    { path: 'profile', element: <Profile /> },
+                    { path: 'profile', element: <ProviderAccount /> },
                 ],
             },
         ],
