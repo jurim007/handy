@@ -32,6 +32,8 @@ const Dashboard = () => {
             });
     }, []);
 
+    const hasFilters = [selectedCategory, sortOrder, day, zone].some((value) => value !== '');
+
     const clearFilters = () => {
         setSelectedCategory('');
         setSortOrder('');
@@ -51,11 +53,11 @@ const Dashboard = () => {
 
     return (
         <div className="mx-auto w-full max-w-7xl px-4 pb-10 sm:px-6 lg:px-10">
-            <section className="mb-6 text-center md:mb-8">
+            <section className="mb-5 text-center md:mb-8">
                 <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
                     Përshëndetje, {user.name.split(' ')[0]}
                 </h1>
-                <p className="mt-2 text-base text-(--color-muted) sm:text-lg">
+                <p className="mt-1 text-base text-(--color-muted) sm:text-lg">
                     Çfarë shërbimi ju duhet sot?
                 </p>
             </section>
@@ -73,16 +75,25 @@ const Dashboard = () => {
                 onDayChange={setDay}
                 zone={zone}
                 onZoneChange={setZone}
-                onClear={clearFilters}
             />
 
             <section>
-                <div className="mb-4 flex items-baseline justify-between gap-3">
+                <div className="mb-3 flex items-baseline justify-between gap-3 md:mb-4">
                     <h2 className="text-xl font-bold sm:text-2xl">Punëtorë pranë jush</h2>
                     {!loading && !error && (
-                        <span className="text-sm text-(--color-muted)">
-                            {filteredProviders.length} rezultate
-                        </span>
+                        <p className="shrink-0 text-sm text-(--color-muted)">
+                            {filteredProviders.length}{' '}
+                            {filteredProviders.length === 1 ? 'rezultat' : 'rezultate'}
+                            {hasFilters && (
+                                <button
+                                    type="button"
+                                    onClick={clearFilters}
+                                    className="ml-3 font-semibold text-orange-600 hover:underline"
+                                >
+                                    Pastro
+                                </button>
+                            )}
+                        </p>
                     )}
                 </div>
 
@@ -93,7 +104,7 @@ const Dashboard = () => {
                 )}
 
                 {error && (
-                    <p className="rounded-2xl border border-dashed border-gray-300 bg-white/70 p-8 text-center text-(--color-muted)">
+                    <p className="rounded-2xl border border-dashed border-gray-300 bg-white/90 p-8 text-center text-(--color-muted)">
                         Nuk u arrit lidhja me serverin.
                     </p>
                 )}
@@ -101,11 +112,11 @@ const Dashboard = () => {
                 {!loading &&
                     !error &&
                     (filteredProviders.length === 0 ? (
-                        <p className="rounded-2xl border border-dashed border-gray-300 bg-white/70 p-8 text-center text-(--color-muted)">
-                            Nuk u gjet asnjë punëtor në këtë kategori.
+                        <p className="rounded-2xl border border-dashed border-gray-300 bg-white/90 p-8 text-center text-(--color-muted)">
+                            Nuk u gjet asnjë punëtor me këto filtra.
                         </p>
                     ) : (
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                        <div className="grid grid-cols-1 gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                             {filteredProviders.map((provider) => (
                                 <ProviderCard key={provider.id} provider={provider} />
                             ))}

@@ -1,54 +1,56 @@
 // features/customer/components/ProviderCard/ProviderCard.jsx
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { CATEGORIES } from '../../../../constants/categories';
-import { ArrowRight, MapPin } from 'lucide-react';
+import { ChevronRight, MapPin, Star } from 'lucide-react';
 import ProfilePhoto from '../../../../components/ui/ProfilePhoto/ProfilePhoto';
-import Button from '../../../../components/ui/Button/Button.jsx';
 
 const ProviderCard = ({ provider }) => {
-    const { id, name, city, price, photo } = provider;
-    const navigate = useNavigate();
+    const { id, name, city, price, photo, rating } = provider;
 
     const categoryInfo = CATEGORIES.find((c) => c.id === provider.category);
 
     return (
-        <article className="flex flex-col gap-4 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
-            <div className="flex gap-4">
-                <ProfilePhoto
-                    photo={photo}
-                    name={name}
-                    className="h-20 w-20 rounded-xl sm:h-24 sm:w-24"
-                />
-                <div className="min-w-0 flex-1">
-                    <h3 className="truncate font-bold">{name}</h3>
+        <Link
+            to={`/customer/provider/${id}`}
+            className="group relative flex gap-4 rounded-2xl bg-white p-3 shadow-sm transition duration-300 hover:scale-102 hover:shadow-[0_0_32px_rgba(255,122,26,0.3)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-orange-500 active:scale-98 motion-reduce:transition-none"
+        >
+            <ProfilePhoto photo={photo} name={name} className="h-28 w-24 rounded-xl" />
 
-                    <span className="mt-1 inline-block rounded-full bg-orange-50 px-2 py-0.5 text-xs font-medium text-orange-600">
-                        {categoryInfo.name}
-                    </span>
+            <div className="flex min-w-0 flex-1 flex-col py-0.5">
+                <h3 className="truncate font-bold">{name}</h3>
 
-                    {city && (
-                        <div className="mt-2 flex items-center gap-1 text-sm text-(--color-muted)">
-                            <MapPin size={14} className="shrink-0" />
-                            <span className="truncate">{city}</span>
-                        </div>
+                <span className="mt-1 w-fit rounded-full bg-orange-50 px-2 py-0.5 text-xs font-medium text-orange-700">
+                    {categoryInfo.name}
+                </span>
+
+                <div className="mt-2 flex items-center gap-3 text-sm text-(--color-muted)">
+                    {rating > 0 && (
+                        <span className="flex items-center gap-1 font-medium text-(--color-dark)">
+                            <Star
+                                size={14}
+                                className="shrink-0 fill-orange-400 text-orange-400"
+                                aria-hidden="true"
+                            />
+                            {rating}
+                        </span>
                     )}
-
-                    <p className="mt-1 text-sm">
-                        <span className="text-base font-bold text-(--color-dark)">{price}</span>{' '}
-                        <span className="text-(--color-muted)">L/orë</span>
-                    </p>
+                    {city && (
+                        <span className="flex min-w-0 items-center gap-1">
+                            <MapPin size={14} className="shrink-0" aria-hidden="true" />
+                            <span className="truncate">{city}</span>
+                        </span>
+                    )}
                 </div>
+
+                <p className="mt-auto text-sm text-(--color-muted)">
+                    <span className="text-lg font-bold text-(--color-dark)">{price}</span> L/orë
+                </p>
             </div>
 
-            <Button
-                variant="soft"
-                onClick={() => navigate(`/customer/provider/${id}`)}
-                className="mt-auto flex w-full items-center justify-between text-sm"
-            >
-                Shiko Profilin
-                <ArrowRight size={18} />
-            </Button>
-        </article>
+            <span className="absolute right-3 bottom-3 grid h-8 w-8 place-items-center rounded-full bg-orange-500/10 text-orange-600 transition-colors group-hover:bg-orange-500 group-hover:text-white">
+                <ChevronRight size={18} aria-hidden="true" />
+            </span>
+        </Link>
     );
 };
 
