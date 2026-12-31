@@ -171,4 +171,49 @@ router.patch('/:id/cancel', requireAuth, async (req, res) => {
     res.json({ id: request.id, status: request.status });
 });
 
+// The average is counted from the saved reviews, so it always matches them
+const updateProviderRating = async (providerId) => {
+    const [result] = await Request.aggregate([
+        { $match: { provider: providerId, review: { $exists: true } } },
+        { $group: { _id: null, average: { $avg: '$review.rating' }, count: { $sum: 1 } } },
+    ]);
+
+    await Provider.updateOne(
+        { _id: providerId },
+        { rating: Math.round(result.average * 10) / 10, ratingCount: result.count },
+    );
+};
+
+router.post('/:id/review', requireAuth, async (req, res) => {
+    const { rating } = req.body;
+    const comment = typeof req.body.comment === 'string' ? req.body.comment.trim() : '';
+
+    if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+        return res.status(400).json({ message: 'Zgjidh nga 1 deri në 5 yje.' });
+    }
+    if (comment.length > 300) {
+        return res.status(400).json({ message: 'Komenti është shumë i gjatë.' });
+    }
+
+    const request =
+        mongoose.isValidObjectId(req.params.id) &&
+        (await Request.findOne({ _id: req.params.id, customer: req.auth.id }));
+    if (!request) {
+        return res.status(404).json({ message: 'Kërkesa nuk u gjet.' });
+    }
+
+    if (request.status !== 'completed') {
+        return res.status(409).json({ message: 'Mund të vlerësosh vetëm punët e përfunduara.' });
+    }
+    if (request.review) {
+        return res.status(409).json({ message: 'E ke vlerësuar tashmë këtë punë.' });
+    }
+
+    request.review = { rating, comment };
+    await request.save();
+    await updateProviderRating(request.provider);
+
+    res.status(201).json({ id: request.id, review: request.review });
+});
+
 export default router;

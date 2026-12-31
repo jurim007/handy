@@ -1,5 +1,14 @@
 import mongoose from 'mongoose';
 
+const reviewSchema = new mongoose.Schema(
+    {
+        rating: { type: Number, required: true },
+        comment: String,
+        createdAt: { type: Date, default: Date.now },
+    },
+    { _id: false },
+);
+
 const requestSchema = new mongoose.Schema(
     {
         customer: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
@@ -13,6 +22,7 @@ const requestSchema = new mongoose.Schema(
             enum: ['pending', 'accepted', 'rejected', 'cancelled', 'completed'],
             default: 'pending',
         },
+        review: reviewSchema,
     },
     { timestamps: true, toJSON: { virtuals: true } },
 );

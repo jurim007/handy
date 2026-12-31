@@ -3,6 +3,7 @@ import express from 'express';
 import mongoose from 'mongoose';
 import { CATEGORY_IDS } from '../data/categories.js';
 import Provider from '../models/Provider.js';
+import Request from '../models/Request.js';
 import User from '../models/User.js';
 import requireAuth from '../middleware/requireAuth.js';
 
@@ -95,6 +96,27 @@ router.get('/:id', async (req, res) => {
         return res.status(404).json({ message: 'Provider not found' });
     }
     res.json(provider);
+});
+
+router.get('/:id/reviews', async (req, res) => {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+        return res.status(404).json({ message: 'Provider not found' });
+    }
+
+    const requests = await Request.find({ provider: req.params.id, review: { $exists: true } })
+        .sort({ 'review.createdAt': -1 })
+        .populate('customer', 'name');
+
+    // This list is public, so it shows only the customer's first name
+    res.json(
+        requests.map(({ id, customer, review }) => ({
+            id,
+            name: customer?.name.split(' ')[0] ?? 'Klient',
+            rating: review.rating,
+            comment: review.comment,
+            createdAt: review.createdAt,
+        })),
+    );
 });
 
 export default router;
