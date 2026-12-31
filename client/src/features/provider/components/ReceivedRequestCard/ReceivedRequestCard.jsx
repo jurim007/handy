@@ -4,14 +4,17 @@ import { CalendarDays, Clock, MapPin, Phone } from 'lucide-react';
 import { REQUEST_STATUS } from '../../../../constants/requestStatus';
 import { patchJson } from '../../../../lib/api';
 import { formatDate } from '../../../../lib/formatDate';
+import { todayInAlbania } from '../../../../lib/today';
 import Button from '../../../../components/ui/Button/Button';
 import ProfilePhoto from '../../../../components/ui/ProfilePhoto/ProfilePhoto';
+import Stars from '../../../../components/ui/Stars/Stars';
+import FinishRequest from '../FinishRequest/FinishRequest';
 
 const mapsUrl = (address) =>
     `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${address}, Albania`)}`;
 
-const ReceivedRequestCard = ({ request, onAnswered }) => {
-    const { id, customer, description, address, date, time, status } = request;
+const ReceivedRequestCard = ({ request, onUpdated }) => {
+    const { id, customer, description, address, date, time, status, review } = request;
 
     const [sending, setSending] = useState(false);
     const [error, setError] = useState('');
@@ -19,6 +22,7 @@ const ReceivedRequestCard = ({ request, onAnswered }) => {
     // The customer is null when their account no longer exists
     const name = customer?.name ?? 'Klient i fshirë';
     const phone = customer?.phone;
+    const canFinish = status === 'accepted' && date <= todayInAlbania();
     const statusInfo = REQUEST_STATUS[status];
 
     const answer = async (newStatus) => {
@@ -26,7 +30,7 @@ const ReceivedRequestCard = ({ request, onAnswered }) => {
         setSending(true);
 
         try {
-            onAnswered(await patchJson(`/requests/${id}/answer`, { status: newStatus }));
+            onUpdated(await patchJson(`/requests/${id}/answer`, { status: newStatus }));
         } catch (err) {
             setError(err.message);
         } finally {
@@ -111,6 +115,17 @@ const ReceivedRequestCard = ({ request, onAnswered }) => {
                         )}
                     </div>
                 )}
+
+                {review && (
+                    <div className="mt-3 text-sm">
+                        <Stars rating={review.rating} />
+                        {review.comment && (
+                            <p className="mt-1 wrap-break-word">{review.comment}</p>
+                        )}
+                    </div>
+                )}
+
+                {canFinish && <FinishRequest requestId={id} onFinished={onUpdated} />}
 
                 {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
             </div>

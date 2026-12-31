@@ -1,14 +1,17 @@
 // features/provider/pages/Dashboard/Dashboard.jsx
 import { useEffect, useState } from 'react';
+import { CalendarCheck, CircleCheck, FileText } from 'lucide-react';
 import { useAuth } from '../../../auth/useAuth';
 import { getJson } from '../../../../lib/api';
+import { todayInAlbania } from '../../../../lib/today';
 import Tabs from '../../../../components/ui/Tabs/Tabs';
 import ReceivedRequestCard from '../../components/ReceivedRequestCard/ReceivedRequestCard';
+import StatTile from '../../components/StatTile/StatTile';
 
 const TABS = [
     { id: 'new', label: 'Të reja', statuses: ['pending'] },
     { id: 'accepted', label: 'Të pranuara', statuses: ['accepted'] },
-    { id: 'closed', label: 'Të përfunduara', statuses: ['rejected', 'cancelled'] },
+    { id: 'closed', label: 'Të përfunduara', statuses: ['completed', 'rejected', 'cancelled'] },
 ];
 
 const Dashboard = () => {
@@ -40,6 +43,10 @@ const Dashboard = () => {
     }));
     const visibleRequests = requestsIn(TABS.find((tab) => tab.id === activeTab));
 
+    const newRequests = requests.filter((request) => request.status === 'pending');
+    const accepted = requests.filter((request) => request.status === 'accepted');
+    const jobsToday = accepted.filter((request) => request.date === todayInAlbania());
+
     return (
         <div className="mx-auto w-full max-w-7xl px-4 pb-10 sm:px-6 lg:px-10">
             <section className="mb-6 text-center md:mb-8">
@@ -50,6 +57,14 @@ const Dashboard = () => {
                     Menaxho kërkesat e klientëve dhe organizo punën tënde
                 </p>
             </section>
+
+            {!loading && !error && (
+                <dl className="mx-auto mb-6 grid max-w-3xl grid-cols-3 gap-2 md:mb-8 md:gap-4">
+                    <StatTile icon={FileText} value={newRequests.length} label="Kërkesa të reja" />
+                    <StatTile icon={CircleCheck} value={accepted.length} label="Të pranuara" />
+                    <StatTile icon={CalendarCheck} value={jobsToday.length} label="Punë sot" />
+                </dl>
+            )}
 
             <section className="mx-auto max-w-3xl">
                 <h2 className="mb-4 text-xl font-bold sm:text-2xl">Kërkesat e klientëve</h2>
@@ -78,7 +93,7 @@ const Dashboard = () => {
                                     <li key={request.id}>
                                         <ReceivedRequestCard
                                             request={request}
-                                            onAnswered={replaceRequest}
+                                            onUpdated={replaceRequest}
                                         />
                                     </li>
                                 ))}
