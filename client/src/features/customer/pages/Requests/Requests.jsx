@@ -4,14 +4,23 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { REQUEST_STATUS } from '../../../../constants/requestStatus';
 import { getJson } from '../../../../lib/api';
+import Customer from '../../../../assets/images/customer.webp';
+import PageBanner from '../../../../components/layout/PageBanner/PageBanner';
 import Tabs from '../../../../components/ui/Tabs/Tabs';
 import RequestCard from '../../components/RequestCard/RequestCard';
 
+const ACTIVE = ['pending', 'accepted'];
+
 const TABS = [
     { id: 'all', label: 'Të gjitha', statuses: Object.keys(REQUEST_STATUS) },
-    { id: 'active', label: 'Aktive', statuses: ['pending', 'accepted'] },
+    { id: 'active', label: 'Aktive', statuses: ACTIVE },
     { id: 'closed', label: 'Të përfunduara', statuses: ['completed', 'rejected', 'cancelled'] },
 ];
+
+const countText = (count) => {
+    if (count === 0) return 'Nuk ke kërkesa aktive.';
+    return `Ke ${count} ${count === 1 ? 'kërkesë aktive' : 'kërkesa aktive'}.`;
+};
 
 const Requests = () => {
     const [requests, setRequests] = useState([]);
@@ -32,18 +41,29 @@ const Requests = () => {
         );
 
     const { statuses } = TABS.find((tab) => tab.id === activeTab);
-    const visibleRequests = requests.filter((request) => statuses.includes(request.status));
+    const isActive = (request) => ACTIVE.includes(request.status);
+    const visibleRequests = requests
+        .filter((request) => statuses.includes(request.status))
+        .sort((a, b) => isActive(b) - isActive(a)); // active requests first
 
     return (
-        <div className="mx-auto w-full max-w-3xl px-4 pb-10 sm:px-6">
-            <h1 className="mb-6 text-3xl font-bold tracking-tight md:text-4xl">Kërkesat e mia</h1>
+        <div className="mx-auto w-full max-w-7xl px-4 pb-10 sm:px-6 lg:px-10">
+            <PageBanner
+                title="Kërkesat e mia"
+                text={
+                    loading || error
+                        ? 'Ndiq punët e tua këtu.'
+                        : countText(requests.filter(isActive).length)
+                }
+                image={Customer}
+            />
 
             {loading && (
                 <p className="p-8 text-center text-(--color-muted)">Duke ngarkuar kërkesat...</p>
             )}
 
             {error && (
-                <p className="rounded-2xl border border-dashed border-gray-300 bg-white/70 p-8 text-center text-(--color-muted)">
+                <p className="mt-5 rounded-2xl border border-dashed border-gray-300 bg-white p-8 text-center text-(--color-muted)">
                     Kërkesat nuk u ngarkuan. Provo përsëri.
                 </p>
             )}
@@ -51,7 +71,7 @@ const Requests = () => {
             {!loading &&
                 !error &&
                 (requests.length === 0 ? (
-                    <div className="rounded-2xl border border-dashed border-gray-300 bg-white/70 p-8 text-center text-(--color-muted)">
+                    <div className="mt-5 rounded-2xl border border-dashed border-gray-300 bg-white p-8 text-center text-(--color-muted)">
                         <p>Nuk ke dërguar ende asnjë kërkesë.</p>
                         <Link
                             to="/customer/dashboard"
@@ -62,14 +82,16 @@ const Requests = () => {
                     </div>
                 ) : (
                     <>
-                        <Tabs tabs={TABS} activeTab={activeTab} onChange={setActiveTab} />
+                        <div className="relative -mt-8 px-3 md:px-8 lg:px-12">
+                            <Tabs tabs={TABS} activeTab={activeTab} onChange={setActiveTab} />
+                        </div>
 
                         {visibleRequests.length === 0 ? (
-                            <p className="rounded-2xl border border-dashed border-gray-300 bg-white/70 p-8 text-center text-(--color-muted)">
+                            <p className="rounded-2xl border border-dashed border-gray-300 bg-white p-8 text-center text-(--color-muted)">
                                 Nuk ka kërkesa në këtë listë.
                             </p>
                         ) : (
-                            <ul className="flex flex-col gap-4">
+                            <ul className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
                                 {visibleRequests.map((request) => (
                                     <li key={request.id}>
                                         <RequestCard

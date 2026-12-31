@@ -33,7 +33,7 @@ const ReviewForm = ({ requestId, onReviewed }) => {
     };
 
     return (
-        <form onSubmit={handleSubmit} className="mt-4 rounded-xl bg-orange-50 p-3">
+        <form onSubmit={handleSubmit} className="rounded-xl bg-orange-50 p-3">
             <fieldset>
                 <legend className="text-sm font-semibold">Si ishte puna?</legend>
                 <div className="mt-1 flex">

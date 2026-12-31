@@ -3,7 +3,8 @@ import './Dashboard.css';
 import { getJson } from '../../../../lib/api';
 import { useAuth } from '../../../auth/useAuth';
 import ProviderCard from '../../components/ProviderCard/ProviderCard';
-import WelcomeBanner from '../../components/WelcomeBanner/WelcomeBanner';
+import PageBanner from '../../../../components/layout/PageBanner/PageBanner';
+import Worker from '../../../../assets/images/provider.webp';
 import TopRated from '../../components/TopRated/TopRated';
 import CategoryTiles from '../../components/CategoryTiles/CategoryTiles';
 import ReviewReminder from '../../components/ReviewReminder/ReviewReminder';
@@ -55,7 +56,16 @@ const Dashboard = () => {
 
     return (
         <div className="mx-auto w-full max-w-7xl px-4 pb-10 sm:px-6 lg:px-10">
-            <WelcomeBanner firstName={user.name.split(' ')[0]} />
+            <PageBanner
+                title={
+                    <>
+                        Përshëndetje, <br className="sm:hidden" />
+                        {user.name.split(' ')[0]}
+                    </>
+                }
+                text="Çfarë ju duhet sot?"
+                image={Worker}
+            />
 
             <CategoryTiles selectedCategory={selectedCategory} onSelect={setSelectedCategory} />
 

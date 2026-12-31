@@ -26,7 +26,7 @@ const CancelRequest = ({ requestId, onCancelled }) => {
             <button
                 type="button"
                 onClick={() => setConfirming(true)}
-                className="mt-3 text-sm font-medium text-red-600 hover:underline"
+                className="py-1 text-sm font-medium text-red-600 hover:underline"
             >
                 Anulo kërkesën
             </button>
@@ -34,7 +34,7 @@ const CancelRequest = ({ requestId, onCancelled }) => {
     }
 
     return (
-        <div className="mt-3">
+        <div className="w-full rounded-xl bg-red-50 p-3">
             <p className="text-sm font-medium">Je i sigurt që do ta anulosh?</p>
             <div className="mt-2 flex gap-2">
                 <Button onClick={handleCancel} disabled={sending} className="text-sm">

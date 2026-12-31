@@ -1,10 +1,12 @@
 // features/customer/components/RequestCard/RequestCard.jsx
-import { CalendarDays, Clock, Phone } from 'lucide-react';
+import { Phone } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { CATEGORIES } from '../../../../constants/categories';
 import { REQUEST_STATUS } from '../../../../constants/requestStatus';
 import { formatDate } from '../../../../lib/formatDate';
 import Stars from '../../../../components/ui/Stars/Stars';
 import CancelRequest from '../CancelRequest/CancelRequest';
+import RequestProgress from '../RequestProgress/RequestProgress';
 import ReviewForm from '../ReviewForm/ReviewForm';
 import ProfilePhoto from '../../../../components/ui/ProfilePhoto/ProfilePhoto';
 
@@ -17,67 +19,77 @@ const RequestCard = ({ request, onCancelled, onReviewed }) => {
     const statusInfo = REQUEST_STATUS[status];
     const phone = provider?.user?.phone;
     const canCancel = status === 'pending' || status === 'accepted';
+    const isStopped = status === 'rejected' || status === 'cancelled';
+    const [day, month, year] = formatDate(date).split(' ');
 
     return (
-        <article className="flex gap-4 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
-            <ProfilePhoto
-                photo={provider?.photo}
-                name={name}
-                className="h-16 w-16 rounded-full md:h-20 md:w-20"
-            />
+        <article className="flex flex-col gap-4 rounded-3xl bg-white p-4 shadow-sm md:p-5">
+            <div className={`flex items-center gap-3 ${isStopped ? 'opacity-60 grayscale' : ''}`}>
+                <ProfilePhoto
+                    photo={provider?.photo}
+                    name={name}
+                    className="h-18 w-18 rounded-2xl"
+                />
 
-            <div className="min-w-0 flex-1">
-                <div className="flex items-start justify-between gap-2">
-                    <h2 className="truncate font-bold">{name}</h2>
-                    <span
-                        className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold ${statusInfo.className}`}
-                    >
-                        {statusInfo.label}
-                    </span>
+                <div className="min-w-0 flex-1">
+                    <h2 className="line-clamp-2 text-lg leading-tight font-bold wrap-break-word">{name}</h2>
+                    {categoryInfo && (
+                        <p className="text-sm text-(--color-muted)">{categoryInfo.name}</p>
+                    )}
                 </div>
 
-                {categoryInfo && (
-                    <p className="text-sm text-(--color-muted)">{categoryInfo.name}</p>
-                )}
-
-                <p className="mt-2 line-clamp-2 text-sm wrap-break-word">{description}</p>
-
-                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-(--color-muted)">
-                    <span className="flex items-center gap-1">
-                        <CalendarDays size={14} aria-hidden="true" />
-                        {formatDate(date)}
-                    </span>
-                    <span className="flex items-center gap-1">
-                        <Clock size={14} aria-hidden="true" />
-                        {time}
-                    </span>
+                <div className="w-18 shrink-0 overflow-hidden rounded-2xl bg-orange-50 text-center">
+                    <p className="bg-orange-500 py-0.5 text-xs font-semibold text-white">
+                        <span className="sr-only">{day} </span>
+                        {month} {year}
+                    </p>
+                    <p aria-hidden="true" className="pt-0.5 text-2xl leading-tight font-bold">
+                        {day}
+                    </p>
+                    <p className="pb-1 text-xs font-semibold text-(--color-muted)">{time}</p>
                 </div>
-
-                {status === 'accepted' && phone && (
-                    <a
-                        href={`tel:${phone}`}
-                        className="mt-4 flex items-center justify-center gap-2 rounded-lg bg-orange-500 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-orange-600 md:w-fit md:px-8"
-                    >
-                        <Phone size={18} aria-hidden="true" />
-                        Telefono {phone}
-                    </a>
-                )}
-
-                {status === 'completed' && provider && !review && (
-                    <ReviewForm requestId={id} onReviewed={onReviewed} />
-                )}
-
-                {review && (
-                    <div className="mt-3 text-sm">
-                        <Stars rating={review.rating} />
-                        {review.comment && (
-                            <p className="mt-1 wrap-break-word">{review.comment}</p>
-                        )}
-                    </div>
-                )}
-
-                {canCancel && <CancelRequest requestId={id} onCancelled={onCancelled} />}
             </div>
+
+            <p className="text-sm wrap-break-word">{description}</p>
+
+            {isStopped ? (
+                <p className={`rounded-xl px-4 py-3 text-sm ${statusInfo.className}`}>
+                    <strong>{statusInfo.label}.</strong>{' '}
+                    {status === 'rejected' && (
+                        <Link to="/customer/dashboard" className="font-semibold underline">
+                            Gjej një punëtor tjetër
+                        </Link>
+                    )}
+                </p>
+            ) : (
+                <RequestProgress status={status} />
+            )}
+
+            {status === 'completed' && provider && !review && (
+                <ReviewForm requestId={id} onReviewed={onReviewed} />
+            )}
+
+            {review && (
+                <div className="rounded-xl bg-orange-50 p-3 text-sm">
+                    <Stars rating={review.rating} />
+                    {review.comment && <p className="mt-1 wrap-break-word">{review.comment}</p>}
+                </div>
+            )}
+
+            {canCancel && (
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+                    {status === 'accepted' && phone && (
+                        <a
+                            href={`tel:${phone}`}
+                            className="flex grow items-center justify-center gap-2 rounded-full bg-orange-500 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-orange-600"
+                        >
+                            <Phone size={18} aria-hidden="true" />
+                            Telefono {phone}
+                        </a>
+                    )}
+                    <CancelRequest requestId={id} onCancelled={onCancelled} />
+                </div>
+            )}
         </article>
     );
 };
