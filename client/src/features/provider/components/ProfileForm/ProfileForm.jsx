@@ -1,6 +1,6 @@
 // features/provider/components/ProfileForm/ProfileForm.jsx
 import { useState } from 'react';
-import { Banknote, Clock, ListSortDescending, MapPin, User } from 'lucide-react';
+import { Banknote, Clock, LayoutGrid, MapPin, User } from 'lucide-react';
 import { CATEGORIES } from '../../../../constants/categories';
 import { CITIES } from '../../../../constants/cities';
 import { HOURS } from '../../../../constants/hours';
@@ -106,7 +106,7 @@ const ProfileForm = ({ provider }) => {
                 />
                 <Dropdown
                     label="Kategoria"
-                    icon={ListSortDescending}
+                    icon={LayoutGrid}
                     options={CATEGORY_OPTIONS}
                     value={form.category}
                     onChange={(e) => setField('category', e.target.value)}

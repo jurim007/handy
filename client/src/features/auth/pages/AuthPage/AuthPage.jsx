@@ -26,7 +26,7 @@ import {
     ArrowRight,
     Banknote,
     Clock,
-    ListSortDescending,
+    LayoutGrid,
     Lock,
     MapPin,
     Phone,
@@ -221,7 +221,7 @@ const AuthPage = ({ role }) => {
                                     <>
                                         <Dropdown
                                             label="Kategoria"
-                                            icon={ListSortDescending}
+                                            icon={LayoutGrid}
                                             options={CATEGORIES.map((c) => ({
                                                 value: c.id,
                                                 label: c.name,
