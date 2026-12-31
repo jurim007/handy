@@ -27,14 +27,15 @@ const Chip = ({ children }) => (
     </span>
 );
 
-const RequestButton = ({ onClick, className = '' }) => (
+const RequestButton = ({ available, onClick, className = '' }) => (
     <Button
         variant="primary"
         onClick={onClick}
+        disabled={!available}
         className={`flex w-full items-center justify-center gap-2 py-3 ${className}`}
     >
         <Send size={18} />
-        Dërgo kërkesë
+        {available ? 'Dërgo kërkesë' : 'Nuk merr kërkesa tani'}
     </Button>
 );
 
@@ -148,6 +149,7 @@ const ProviderProfile = () => {
                                 <div className="mt-5 flex flex-col items-center gap-4 sm:flex-row sm:justify-between lg:hidden">
                                     <Price price={price} />
                                     <RequestButton
+                                        available={available}
                                         onClick={() => setShowForm(true)}
                                         className="sm:w-auto sm:px-6"
                                     />
@@ -176,7 +178,11 @@ const ProviderProfile = () => {
                     <section className="hidden rounded-2xl border border-gray-100 bg-white p-6 shadow-sm lg:block">
                         <p className="text-sm font-medium text-(--color-muted)">Çmimi</p>
                         <Price price={price} />
-                        <RequestButton onClick={() => setShowForm(true)} className="mt-5" />
+                        <RequestButton
+                            available={available}
+                            onClick={() => setShowForm(true)}
+                            className="mt-5"
+                        />
                     </section>
 
                     <InfoCard icon={Clock} title="Orari i punës">
