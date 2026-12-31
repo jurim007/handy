@@ -1,0 +1,100 @@
+// server/routes/providers.js
+import express from 'express';
+import mongoose from 'mongoose';
+import { CATEGORY_IDS } from '../data/categories.js';
+import Provider from '../models/Provider.js';
+import User from '../models/User.js';
+import requireAuth from '../middleware/requireAuth.js';
+
+const router = express.Router();
+
+const MAX_SERVICES = 10;
+const DAYS = ['Hën', 'Mar', 'Mër', 'Enj', 'Pre', 'Sht', 'Die'];
+const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+// Returns '' for anything that is not text, so the checks below refuse it
+const cleanText = (value) => (typeof value === 'string' ? value.trim() : '');
+
+router.get('/', async (req, res) => {
+    const providers = await Provider.find();
+    res.json(providers);
+});
+
+// "/me" must come before "/:id", or Express would read "me" as an id
+router.get('/me', requireAuth, async (req, res) => {
+    const provider = await Provider.findOne({ user: req.auth.id });
+    if (!provider) {
+        return res.status(404).json({ message: 'Profili nuk u gjet.' });
+    }
+    res.json(provider);
+});
+
+router.patch('/me', requireAuth, async (req, res) => {
+    const { category, workdays, startTime, endTime, available } = req.body;
+    const name = cleanText(req.body.name);
+    const city = cleanText(req.body.city);
+    const about = cleanText(req.body.about);
+    const price = Number(req.body.price);
+    const services = Array.isArray(req.body.services)
+        ? req.body.services.map(cleanText).filter(Boolean)
+        : [];
+
+    const complete =
+        name &&
+        CATEGORY_IDS.includes(category) &&
+        city &&
+        Number.isFinite(price) &&
+        price > 0 &&
+        Array.isArray(workdays) &&
+        workdays.length > 0 &&
+        workdays.every((day) => DAYS.includes(day)) &&
+        TIME.test(startTime) &&
+        TIME.test(endTime);
+    if (!complete) {
+        return res.status(400).json({ message: 'Plotëso të gjitha fushat.' });
+    }
+    if (about.length > 300) {
+        return res.status(400).json({ message: 'Përshkrimi është shumë i gjatë.' });
+    }
+    if (services.length > MAX_SERVICES) {
+        return res.status(400).json({ message: `Mund të shtosh deri në ${MAX_SERVICES} shërbime.` });
+    }
+
+    const provider = await Provider.findOne({ user: req.auth.id });
+    if (!provider) {
+        return res.status(404).json({ message: 'Profili nuk u gjet.' });
+    }
+
+    provider.set({
+        name,
+        category,
+        city,
+        serviceArea: [city],
+        price,
+        workdays,
+        startTime,
+        endTime,
+        about,
+        services,
+        available: available === true,
+    });
+    await provider.save();
+
+    // The account keeps its own copy of the name, shown in the header
+    await User.updateOne({ _id: req.auth.id }, { name });
+
+    res.json(provider);
+});
+
+router.get('/:id', async (req, res) => {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+        return res.status(404).json({ message: 'Provider not found' });
+    }
+    const provider = await Provider.findById(req.params.id);
+    if (!provider) {
+        return res.status(404).json({ message: 'Provider not found' });
+    }
+    res.json(provider);
+});
+
+export default router;

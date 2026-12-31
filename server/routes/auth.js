@@ -2,6 +2,7 @@
 import express from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import { CATEGORY_IDS } from '../data/categories.js';
 import User from '../models/User.js';
 import Provider from '../models/Provider.js';
 import requireAuth from '../middleware/requireAuth.js';
@@ -40,7 +41,7 @@ router.post('/register', async (req, res) => {
 
     if (role === 'provider') {
         const complete =
-            category &&
+            CATEGORY_IDS.includes(category) &&
             city &&
             Number(price) > 0 &&
             workdays?.length > 0 &&
