@@ -1,5 +1,5 @@
 // features/customer/components/RequestCard/RequestCard.jsx
-import { CalendarDays, Clock } from 'lucide-react';
+import { CalendarDays, Clock, Phone } from 'lucide-react';
 import { CATEGORIES } from '../../../../constants/categories';
 import { REQUEST_STATUS } from '../../../../constants/requestStatus';
 import { formatDate } from '../../../../lib/formatDate';
@@ -13,6 +13,7 @@ const RequestCard = ({ request, onCancelled }) => {
     const name = provider?.name ?? 'Ofrues i fshirë';
     const categoryInfo = CATEGORIES.find((c) => c.id === provider?.category);
     const statusInfo = REQUEST_STATUS[status];
+    const phone = provider?.user?.phone;
     const canCancel = status === 'pending' || status === 'accepted';
 
     return (
@@ -49,6 +50,16 @@ const RequestCard = ({ request, onCancelled }) => {
                         {time}
                     </span>
                 </div>
+
+                {status === 'accepted' && phone && (
+                    <a
+                        href={`tel:${phone}`}
+                        className="mt-4 flex items-center justify-center gap-2 rounded-lg bg-orange-500 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-orange-600 md:w-fit md:px-8"
+                    >
+                        <Phone size={18} aria-hidden="true" />
+                        Telefono {phone}
+                    </a>
+                )}
 
                 {canCancel && <CancelRequest requestId={id} onCancelled={onCancelled} />}
             </div>
