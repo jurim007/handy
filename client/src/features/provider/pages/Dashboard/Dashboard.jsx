@@ -26,9 +26,9 @@ const Dashboard = () => {
             .finally(() => setLoading(false));
     }, []);
 
-    const updateStatus = (id, status) =>
+    const replaceRequest = (updated) =>
         setRequests((current) =>
-            current.map((request) => (request.id === id ? { ...request, status } : request)),
+            current.map((request) => (request.id === updated.id ? updated : request)),
         );
 
     const requestsIn = (tab) =>
@@ -78,7 +78,7 @@ const Dashboard = () => {
                                     <li key={request.id}>
                                         <ReceivedRequestCard
                                             request={request}
-                                            onAnswered={updateStatus}
+                                            onAnswered={replaceRequest}
                                         />
                                     </li>
                                 ))}

@@ -1,11 +1,14 @@
 // features/provider/components/ReceivedRequestCard/ReceivedRequestCard.jsx
 import { useState } from 'react';
-import { CalendarDays, Clock, MapPin } from 'lucide-react';
+import { CalendarDays, Clock, MapPin, Phone } from 'lucide-react';
 import { REQUEST_STATUS } from '../../../../constants/requestStatus';
 import { patchJson } from '../../../../lib/api';
 import { formatDate } from '../../../../lib/formatDate';
 import Button from '../../../../components/ui/Button/Button';
 import ProfilePhoto from '../../../../components/ui/ProfilePhoto/ProfilePhoto';
+
+const mapsUrl = (address) =>
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${address}, Albania`)}`;
 
 const ReceivedRequestCard = ({ request, onAnswered }) => {
     const { id, customer, description, address, date, time, status } = request;
@@ -15,6 +18,7 @@ const ReceivedRequestCard = ({ request, onAnswered }) => {
 
     // The customer is null when their account no longer exists
     const name = customer?.name ?? 'Klient i fshirë';
+    const phone = customer?.phone;
     const statusInfo = REQUEST_STATUS[status];
 
     const answer = async (newStatus) => {
@@ -22,8 +26,7 @@ const ReceivedRequestCard = ({ request, onAnswered }) => {
         setSending(true);
 
         try {
-            await patchJson(`/requests/${id}/answer`, { status: newStatus });
-            onAnswered(id, newStatus);
+            onAnswered(await patchJson(`/requests/${id}/answer`, { status: newStatus }));
         } catch (err) {
             setError(err.message);
         } finally {
@@ -81,6 +84,31 @@ const ReceivedRequestCard = ({ request, onAnswered }) => {
                         >
                             Refuzo
                         </Button>
+                    </div>
+                )}
+
+                {status === 'accepted' && (
+                    <div className="mt-4 flex flex-col gap-2 md:flex-row">
+                        {phone && (
+                            <a
+                                href={`tel:${phone}`}
+                                className="flex items-center justify-center gap-2 rounded-lg bg-green-700 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-green-800"
+                            >
+                                <Phone size={18} aria-hidden="true" />
+                                Telefono {phone}
+                            </a>
+                        )}
+                        {address && (
+                            <a
+                                href={mapsUrl(address)}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="flex items-center justify-center gap-2 rounded-lg bg-blue-50 px-4 py-2 text-sm font-medium text-blue-700 transition-colors hover:bg-blue-100"
+                            >
+                                <MapPin size={18} aria-hidden="true" />
+                                Hap në Maps
+                            </a>
+                        )}
                     </div>
                 )}
 
