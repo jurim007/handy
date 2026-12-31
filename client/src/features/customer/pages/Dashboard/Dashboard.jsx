@@ -3,6 +3,8 @@ import './Dashboard.css';
 import { getJson } from '../../../../lib/api';
 import { useAuth } from '../../../auth/useAuth';
 import ProviderCard from '../../components/ProviderCard/ProviderCard';
+import WelcomeBanner from '../../components/WelcomeBanner/WelcomeBanner';
+import TopRated from '../../components/TopRated/TopRated';
 import CategoryTiles from '../../components/CategoryTiles/CategoryTiles';
 import ReviewReminder from '../../components/ReviewReminder/ReviewReminder';
 import FilterBar from '../../components/FilterBar/FilterBar.jsx';
@@ -53,76 +55,75 @@ const Dashboard = () => {
 
     return (
         <div className="mx-auto w-full max-w-7xl px-4 pb-10 sm:px-6 lg:px-10">
-            <section className="mb-5 text-center md:mb-8">
-                <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-                    Përshëndetje, {user.name.split(' ')[0]}
-                </h1>
-                <p className="mt-1 text-base text-(--color-muted) sm:text-lg">
-                    Çfarë shërbimi ju duhet sot?
-                </p>
-            </section>
-
-            <ReviewReminder />
+            <WelcomeBanner firstName={user.name.split(' ')[0]} />
 
             <CategoryTiles selectedCategory={selectedCategory} onSelect={setSelectedCategory} />
 
-            <FilterBar
-                selectedCategory={selectedCategory}
-                onCategoryChange={setSelectedCategory}
-                sortOrder={sortOrder}
-                onSortChange={setSortOrder}
-                day={day}
-                onDayChange={setDay}
-                zone={zone}
-                onZoneChange={setZone}
-            />
+            <ReviewReminder />
 
-            <section>
-                <div className="mb-3 flex items-baseline justify-between gap-3 md:mb-4">
-                    <h2 className="text-xl font-bold sm:text-2xl">Punëtorë pranë jush</h2>
-                    {!loading && !error && (
-                        <p className="shrink-0 text-sm text-(--color-muted)">
-                            {filteredProviders.length}{' '}
-                            {filteredProviders.length === 1 ? 'rezultat' : 'rezultate'}
-                            {hasFilters && (
-                                <button
-                                    type="button"
-                                    onClick={clearFilters}
-                                    className="ml-3 font-semibold text-orange-600 hover:underline"
-                                >
-                                    Pastro
-                                </button>
-                            )}
+            <div className="grid gap-5 lg:grid-cols-[17rem_1fr] lg:gap-6">
+                <aside className="flex min-w-0 flex-col gap-5 lg:sticky lg:top-6 lg:self-start">
+                    {!hasFilters && <TopRated providers={providers} />}
+
+                    <FilterBar
+                        selectedCategory={selectedCategory}
+                        onCategoryChange={setSelectedCategory}
+                        sortOrder={sortOrder}
+                        onSortChange={setSortOrder}
+                        day={day}
+                        onDayChange={setDay}
+                        zone={zone}
+                        onZoneChange={setZone}
+                    />
+                </aside>
+
+                <section>
+                    <div className="mb-3 flex items-baseline justify-between gap-3 md:mb-4">
+                        <h2 className="text-xl font-bold sm:text-2xl">{hasFilters ? 'Rezultatet' : 'Të gjithë punëtorët'}</h2>
+                        {!loading && !error && (
+                            <p className="shrink-0 text-sm text-(--color-muted)">
+                                {filteredProviders.length}{' '}
+                                {filteredProviders.length === 1 ? 'rezultat' : 'rezultate'}
+                                {hasFilters && (
+                                    <button
+                                        type="button"
+                                        onClick={clearFilters}
+                                        className="ml-3 font-semibold text-orange-600 hover:underline"
+                                    >
+                                        Pastro
+                                    </button>
+                                )}
+                            </p>
+                        )}
+                    </div>
+
+                    {loading && (
+                        <p className="p-8 text-center text-(--color-muted)">
+                            Duke ngarkuar punëtorët...
                         </p>
                     )}
-                </div>
 
-                {loading && (
-                    <p className="p-8 text-center text-(--color-muted)">
-                        Duke ngarkuar punëtorët...
-                    </p>
-                )}
-
-                {error && (
-                    <p className="rounded-2xl border border-dashed border-gray-300 bg-white/90 p-8 text-center text-(--color-muted)">
-                        Nuk u arrit lidhja me serverin.
-                    </p>
-                )}
-
-                {!loading &&
-                    !error &&
-                    (filteredProviders.length === 0 ? (
+                    {error && (
                         <p className="rounded-2xl border border-dashed border-gray-300 bg-white/90 p-8 text-center text-(--color-muted)">
-                            Nuk u gjet asnjë punëtor me këto filtra.
+                            Nuk u arrit lidhja me serverin.
                         </p>
-                    ) : (
-                        <div className="grid grid-cols-1 gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                            {filteredProviders.map((provider) => (
-                                <ProviderCard key={provider.id} provider={provider} />
-                            ))}
-                        </div>
-                    ))}
-            </section>
+                    )}
+
+                    {!loading &&
+                        !error &&
+                        (filteredProviders.length === 0 ? (
+                            <p className="rounded-2xl border border-dashed border-gray-300 bg-white/90 p-8 text-center text-(--color-muted)">
+                                Nuk u gjet asnjë punëtor me këto filtra.
+                            </p>
+                        ) : (
+                            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
+                                {filteredProviders.map((provider) => (
+                                    <ProviderCard key={provider.id} provider={provider} />
+                                ))}
+                            </div>
+                        ))}
+                </section>
+            </div>
         </div>
     );
 };

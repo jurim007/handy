@@ -21,7 +21,9 @@ const FilterBar = ({
     zone,
     onZoneChange,
 }) => (
-    <div className="my-5 grid grid-cols-2 gap-2 sm:gap-3 md:my-6 lg:grid-cols-4 lg:gap-4">
+    <div className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-4 lg:order-first lg:grid-cols-1 lg:rounded-2xl lg:bg-white lg:p-4 lg:shadow-sm">
+        <h2 className="hidden text-lg font-bold lg:block">Filtro</h2>
+
         <Dropdown
             icon={LayoutGrid}
             options={CATEGORIES.map((c) => ({ value: c.id, label: c.name }))}
