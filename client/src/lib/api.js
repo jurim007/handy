@@ -1,4 +1,5 @@
-const API_URL = 'http://localhost:3000/api';
+// Online, the server that sends this app also answers the API, so no domain is needed
+const API_URL = import.meta.env.DEV ? 'http://localhost:3000/api' : '/api';
 
 const request = async (path, options) => {
     const res = await fetch(`${API_URL}${path}`, { credentials: 'include', ...options }).catch(

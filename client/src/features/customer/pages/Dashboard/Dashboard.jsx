@@ -1,5 +1,6 @@
 // features/customer/pages/Dashboard/Dashboard.jsx
 import './Dashboard.css';
+import { getJson } from '../../../../lib/api';
 import { useAuth } from '../../../auth/useAuth';
 import ProviderCard from '../../components/ProviderCard/ProviderCard';
 import CategoryTiles from '../../components/CategoryTiles/CategoryTiles';
@@ -19,8 +20,7 @@ const Dashboard = () => {
     const { user } = useAuth();
 
     useEffect(() => {
-        fetch('http://localhost:3000/api/providers')
-            .then((res) => res.json())
+        getJson('/providers')
             .then((data) => {
                 setProviders(data);
                 setLoading(false);

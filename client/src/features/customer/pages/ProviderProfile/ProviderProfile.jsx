@@ -3,7 +3,8 @@ import './ProviderProfile.css';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Briefcase, Clock, FileText, MapPin, Send, Settings, Star } from 'lucide-react';
-import { CATEGORIES } from '../../../../constants/categories'; // PROVIDERS import removed
+import { CATEGORIES } from '../../../../constants/categories';
+import { getJson } from '../../../../lib/api';
 import Button from '../../../../components/ui/Button/Button.jsx';
 import ProfilePhoto from '../../../../components/ui/ProfilePhoto/ProfilePhoto';
 import RequestForm from '../../components/RequestForm/RequestForm.jsx';
@@ -54,8 +55,7 @@ const ProviderProfile = () => {
     const [showForm, setShowForm] = useState(false);
 
     useEffect(() => {
-        fetch(`http://localhost:3000/api/providers/${id}`)
-            .then((res) => (res.ok ? res.json() : null))
+        getJson(`/providers/${id}`)
             .then((data) => {
                 setProvider(data);
                 setLoading(false);
