@@ -15,11 +15,13 @@ const request = async (path, options) => {
 
 export const getJson = (path) => request(path);
 
-export const postJson = (path, body) =>
+const sendJson = (method, path, body) =>
     request(path, {
-        method: 'POST',
+        method,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
     });
 
-export const patchJson = (path) => request(path, { method: 'PATCH' });
+export const postJson = (path, body) => sendJson('POST', path, body);
+
+export const patchJson = (path, body) => sendJson('PATCH', path, body);
