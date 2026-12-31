@@ -2,7 +2,7 @@
 import { useNavigate } from 'react-router-dom';
 import { CATEGORIES } from '../../../../constants/categories';
 import { ArrowRight, MapPin } from 'lucide-react';
-import ProviderPhoto from '../ProviderPhoto/ProviderPhoto';
+import ProfilePhoto from '../../../../components/ui/ProfilePhoto/ProfilePhoto';
 import Button from '../../../../components/ui/Button/Button.jsx';
 
 const ProviderCard = ({ provider }) => {
@@ -14,7 +14,7 @@ const ProviderCard = ({ provider }) => {
     return (
         <article className="flex flex-col gap-4 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
             <div className="flex gap-4">
-                <ProviderPhoto
+                <ProfilePhoto
                     photo={photo}
                     name={name}
                     className="h-20 w-20 rounded-xl sm:h-24 sm:w-24"

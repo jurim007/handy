@@ -5,7 +5,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Briefcase, Clock, FileText, MapPin, Send, Settings, Star } from 'lucide-react';
 import { CATEGORIES } from '../../../../constants/categories'; // PROVIDERS import removed
 import Button from '../../../../components/ui/Button/Button.jsx';
-import ProviderPhoto from '../../components/ProviderPhoto/ProviderPhoto.jsx';
+import ProfilePhoto from '../../../../components/ui/ProfilePhoto/ProfilePhoto';
 import RequestForm from '../../components/RequestForm/RequestForm.jsx';
 import InfoCard from '../../components/InfoCard/InfoCard.jsx';
 
@@ -92,7 +92,7 @@ const ProviderProfile = () => {
                 <div className="flex flex-col gap-4 lg:col-span-2 lg:gap-6">
                     <section className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:p-6 lg:p-8">
                         <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:items-start sm:text-left">
-                            <ProviderPhoto
+                            <ProfilePhoto
                                 photo={photo}
                                 name={name}
                                 className="h-28 w-28 rounded-2xl sm:h-36 sm:w-36 lg:h-40 lg:w-40"

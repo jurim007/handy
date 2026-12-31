@@ -2,16 +2,9 @@
 import { CalendarDays, Clock } from 'lucide-react';
 import { CATEGORIES } from '../../../../constants/categories';
 import { REQUEST_STATUS } from '../../../../constants/requestStatus';
+import { formatDate } from '../../../../lib/formatDate';
 import CancelRequest from '../CancelRequest/CancelRequest';
-import ProviderPhoto from '../ProviderPhoto/ProviderPhoto';
-
-// Browsers do not always support Albanian dates, so the month names are written here
-const MONTHS = ['Jan', 'Shk', 'Mar', 'Pri', 'Maj', 'Qer', 'Kor', 'Gus', 'Sht', 'Tet', 'Nën', 'Dhj'];
-
-const formatDate = (date) => {
-    const [year, month, day] = date.split('-').map(Number);
-    return `${day} ${MONTHS[month - 1]} ${year}`;
-};
+import ProfilePhoto from '../../../../components/ui/ProfilePhoto/ProfilePhoto';
 
 const RequestCard = ({ request, onCancelled }) => {
     const { id, provider, description, date, time, status } = request;
@@ -24,7 +17,7 @@ const RequestCard = ({ request, onCancelled }) => {
 
     return (
         <article className="flex gap-4 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
-            <ProviderPhoto
+            <ProfilePhoto
                 photo={provider?.photo}
                 name={name}
                 className="h-16 w-16 rounded-full md:h-20 md:w-20"

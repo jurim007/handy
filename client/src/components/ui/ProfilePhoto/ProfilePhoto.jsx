@@ -1,5 +1,5 @@
-// features/customer/components/ProviderPhoto/ProviderPhoto.jsx
-const ProviderPhoto = ({ photo, name, className = '' }) => {
+// components/ui/ProfilePhoto/ProfilePhoto.jsx
+const ProfilePhoto = ({ photo, name, className = '' }) => {
     if (photo) {
         return <img src={photo} alt={name} className={`shrink-0 object-cover ${className}`} />;
     }
@@ -21,4 +21,4 @@ const ProviderPhoto = ({ photo, name, className = '' }) => {
     );
 };
 
-export default ProviderPhoto;
+export default ProfilePhoto;
