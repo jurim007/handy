@@ -1,9 +1,15 @@
 const API_URL = 'http://localhost:3000/api';
 
 const request = async (path, options) => {
-    const res = await fetch(`${API_URL}${path}`, { credentials: 'include', ...options });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.message || 'Ndodhi një gabim.');
+    const res = await fetch(`${API_URL}${path}`, { credentials: 'include', ...options }).catch(
+        () => {
+            throw new Error('Nuk u arrit lidhja me serverin. Provo përsëri.');
+        },
+    );
+
+    // A server error page is HTML, not JSON, so there may be no data to read
+    const data = await res.json().catch(() => null);
+    if (!res.ok || !data) throw new Error(data?.message || 'Ndodhi një gabim. Provo përsëri.');
     return data;
 };
 
