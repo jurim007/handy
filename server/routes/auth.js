@@ -15,6 +15,16 @@ const COOKIE_OPTIONS = {
 };
 const SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000;
 
+// Only these fields leave the server, so the password hash is never sent
+const accountData = (user) => ({
+    id: user.id,
+    name: user.name,
+    phone: user.phone,
+    role: user.role,
+    address: user.address,
+    city: user.city,
+});
+
 router.post('/register', async (req, res) => {
     const { name, password, role, address } = req.body;
     const { category, city, price, workdays, startTime, endTime } = req.body;
@@ -70,7 +80,7 @@ router.post('/register', async (req, res) => {
         });
     }
 
-    res.status(201).json({ id: user.id, name: user.name, phone: user.phone, role: user.role });
+    res.status(201).json(accountData(user));
 });
 
 router.post('/login', async (req, res) => {
@@ -88,9 +98,7 @@ router.post('/login', async (req, res) => {
     });
 
     res.cookie('token', token, { ...COOKIE_OPTIONS, maxAge: SEVEN_DAYS });
-    res.json({
-        user: { id: user.id, name: user.name, phone: user.phone, role: user.role },
-    });
+    res.json({ user: accountData(user) });
 });
 
 router.post('/logout', (req, res) => {
@@ -104,7 +112,31 @@ router.get('/me', requireAuth, async (req, res) => {
         return res.status(401).json({ message: 'Duhet të hysh në llogari.' });
     }
 
-    res.json({ id: user.id, name: user.name, phone: user.phone, role: user.role });
+    res.json(accountData(user));
+});
+
+router.patch('/me', requireAuth, async (req, res) => {
+    if (req.auth.role !== 'customer') {
+        return res.status(403).json({ message: 'Vetëm klientët mund të ndryshojnë këto të dhëna.' });
+    }
+
+    const name = req.body.name?.trim();
+    const address = req.body.address?.trim();
+    const { city } = req.body;
+
+    if (!name || !address || !city) {
+        return res.status(400).json({ message: 'Plotëso të gjitha fushat.' });
+    }
+
+    const user = await User.findById(req.auth.id);
+    if (!user) {
+        return res.status(401).json({ message: 'Duhet të hysh në llogari.' });
+    }
+
+    user.set({ name, address, city });
+    await user.save();
+
+    res.json(accountData(user));
 });
 
 export default router;
