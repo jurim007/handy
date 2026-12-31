@@ -13,6 +13,19 @@ const DATE_TIME = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/;
 // The Swedish format gives "2027-01-03 10:00:00", which can be compared as text
 const nowInAlbania = () => new Date().toLocaleString('sv-SE', { timeZone: 'Europe/Tirane' });
 
+// Phone numbers are shared only while a request is accepted
+const forCustomer = (request) => {
+    const data = request.toJSON();
+    if (data.status !== 'accepted') delete data.provider?.user;
+    return data;
+};
+
+const forProvider = (request) => {
+    const data = request.toJSON();
+    if (data.status !== 'accepted') delete data.customer?.phone;
+    return data;
+};
+
 router.post('/', requireAuth, async (req, res) => {
     if (req.auth.role !== 'customer') {
         return res.status(403).json({ message: 'Vetëm klientët mund të dërgojnë kërkesa.' });
@@ -48,7 +61,7 @@ router.post('/', requireAuth, async (req, res) => {
         customer: customer.id,
         provider: provider.id,
         description,
-        address: customer.address,
+        address: [customer.address, customer.city].filter(Boolean).join(', '),
         date,
         time,
     });
@@ -63,9 +76,13 @@ router.get('/', requireAuth, async (req, res) => {
 
     const requests = await Request.find({ customer: req.auth.id })
         .sort({ createdAt: -1 })
-        .populate('provider', 'name category photo');
+        .populate({
+            path: 'provider',
+            select: 'name category photo user',
+            populate: { path: 'user', select: 'phone' },
+        });
 
-    res.json(requests);
+    res.json(requests.map(forCustomer));
 });
 
 router.get('/received', requireAuth, async (req, res) => {
@@ -76,9 +93,9 @@ router.get('/received', requireAuth, async (req, res) => {
 
     const requests = await Request.find({ provider: provider.id })
         .sort({ createdAt: -1 })
-        .populate('customer', 'name');
+        .populate('customer', 'name phone');
 
-    res.json(requests);
+    res.json(requests.map(forProvider));
 });
 
 router.patch('/:id/answer', requireAuth, async (req, res) => {
@@ -102,8 +119,9 @@ router.patch('/:id/answer', requireAuth, async (req, res) => {
 
     request.status = status;
     await request.save();
+    await request.populate('customer', 'name phone');
 
-    res.json({ id: request.id, status: request.status });
+    res.json(forProvider(request));
 });
 
 router.patch('/:id/cancel', requireAuth, async (req, res) => {
