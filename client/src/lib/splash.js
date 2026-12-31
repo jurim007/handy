@@ -14,10 +14,17 @@ const waitThenRemove = async () => {
 
     // The slow fade keeps the change from orange to the light page soft.
     // After a refresh the splash screen is already light, so it can be quick.
-    const isRefresh = document.documentElement.classList.contains('splash-seen');
-    const fade = isRefresh
-        ? { duration: 300 }
-        : { duration: 900, delay: lines.length ? 400 : 0 };
+    const { classList } = document.documentElement;
+    let fade = { duration: 900, delay: lines.length ? 400 : 0 };
+
+    if (classList.contains('splash-seen')) {
+        fade = { duration: 300 };
+    } else if (classList.contains('android-app')) {
+        // Chrome hides the phone's bars just after the app opens. The screen stays plain
+        // orange until they are gone, so the change is hard to notice.
+        fade = { duration: 900, delay: 700 };
+    }
+
     await splash.animate({ opacity: 0 }, { ...fade, easing: 'ease-in-out', fill: 'forwards' })
         .finished;
 
