@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getJson, postJson } from '../../lib/api';
+import { hideSplash } from '../../lib/splash';
 import { AuthContext } from './useAuth';
 
 export const AuthProvider = ({ children }) => {
@@ -13,9 +14,9 @@ export const AuthProvider = ({ children }) => {
             .finally(() => setLoading(false));
     }, []);
 
-    // The splash screen is in index.html and covers the app until we know who is logged in
+    // The splash screen covers the app until we know who is logged in
     useEffect(() => {
-        if (!loading) document.getElementById('splash')?.remove();
+        if (!loading) hideSplash();
     }, [loading]);
 
     const login = (user) => setUser(user);

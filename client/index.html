@@ -5,14 +5,14 @@
     <link rel="icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#fdf8f3" />
+    <meta name="theme-color" content="#ff6900" />
     <meta
       name="description"
       content="Gjej punëtorë për shërbime në shtëpi, kudo në Shqipëri."
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Handy</title>
-    <!-- These styles are here so the splash screen shows before the app's CSS arrives -->
+    <!-- The splash screen is here and not in React, so it shows while React is still downloading -->
     <style>
       #splash {
         position: fixed;
@@ -20,13 +20,84 @@
         z-index: 100;
         display: grid;
         place-items: center;
+        background-color: #ff6900;
+      }
+
+      #splash svg {
+        width: min(72vw, 55vh, 440px);
+        fill: none;
+        stroke: white;
+        stroke-width: 41;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* Every line has pathLength="1", so moving its dash from 1.1 to 0 draws it from start to end */
+      #splash [pathLength] {
+        stroke-dasharray: 1 1.2;
+        animation: draw var(--time) var(--start) ease-in-out both;
+      }
+
+      @keyframes draw {
+        from {
+          stroke-dashoffset: 1.1;
+        }
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+
+      /* After a refresh: no drawing, and the page's own light colour, so orange doesn't flash */
+      .splash-seen #splash {
         background-color: #fdf8f3;
       }
+
+      .splash-seen #splash svg {
+        stroke: #ff6900;
+      }
+
+      .splash-seen #splash [pathLength] {
+        animation: none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #splash [pathLength] {
+          animation: none;
+        }
+      }
     </style>
+    <script>
+      if (sessionStorage.getItem('handy-splash-seen')) {
+        document.documentElement.classList.add('splash-seen');
+        document.querySelector('meta[name="theme-color"]').content = '#fdf8f3';
+      }
+    </script>
   </head>
   <body>
     <div id="splash">
-      <img src="/src/assets/logo/handy-logo.svg" alt="Handy" width="160" height="160" />
+      <svg viewBox="73 106 1119 1041" role="img" aria-label="Handy">
+        <!-- The H of the icon: right line, middle line, then the left line that goes on to draw the house -->
+        <g style="stroke-width: 56">
+          <path pathLength="1" style="--start: 0.14s; --time: 0.28s" d="M748 445V717" />
+          <path pathLength="1" style="--start: 0.38s; --time: 0.28s" stroke-width="53" d="M748 575.5H558Q506 575.5 506 632" />
+          <path pathLength="1" style="--start: 0.59s; --time: 0.98s" d="M506 445V645A72.5 72.5 0 0 1 361 645V390Q361 366 379 350.5L602 165.5Q626.5 145.5 651 165.5L874 350.5Q892.5 366 892.5 390V717" />
+        </g>
+        <!-- H -->
+        <path pathLength="1" style="--start: 1.47s; --time: 0.21s" d="M115 836V1041" />
+        <path pathLength="1" style="--start: 1.57s; --time: 0.21s" d="M115 936H280" />
+        <path pathLength="1" style="--start: 1.65s; --time: 0.21s" d="M280 836V1041" />
+        <!-- a -->
+        <path pathLength="1" style="--start: 1.75s; --time: 0.35s" stroke-width="37" d="M503.5 973A73 72 0 1 0 357.5 973A73 72 0 1 0 503.5 973" />
+        <path pathLength="1" style="--start: 1.93s; --time: 0.17s" stroke-width="39" d="M508 907V1041" />
+        <!-- n -->
+        <path pathLength="1" style="--start: 1.99s; --time: 0.35s" d="M588 1041V967A66.25 66 0 0 1 720.5 967V1041" />
+        <!-- d -->
+        <path pathLength="1" style="--start: 2.16s; --time: 0.35s" stroke-width="37" d="M938.5 973A73 72 0 1 0 792.5 973A73 72 0 1 0 938.5 973" />
+        <path pathLength="1" style="--start: 2.34s; --time: 0.18s" d="M943 836V1041" />
+        <!-- y -->
+        <path pathLength="1" style="--start: 2.44s; --time: 0.18s" d="M1016.5 907L1084 1048" />
+        <path pathLength="1" style="--start: 2.55s; --time: 0.25s" d="M1151 907L1061 1105" />
+      </svg>
     </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>

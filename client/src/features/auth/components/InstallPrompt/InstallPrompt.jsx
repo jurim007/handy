@@ -8,6 +8,7 @@ import {
     isAppleDevice,
     shouldAskToInstall,
 } from '../../../../lib/installApp';
+import { hideSplash } from '../../../../lib/splash';
 
 const APPLE_STEPS = [
     { icon: Share, text: 'Shtyp butonin "Share" të shfletuesit' },
@@ -42,8 +43,17 @@ const InstallPrompt = () => {
     useEffect(() => {
         if (!shouldAskToInstall()) return;
 
-        const timer = setTimeout(() => dialogRef.current.showModal(), 1000);
-        return () => clearTimeout(timer);
+        let timer;
+        let leftPage = false;
+
+        hideSplash().then(() => {
+            if (!leftPage) timer = setTimeout(() => dialogRef.current.showModal(), 1000);
+        });
+
+        return () => {
+            leftPage = true;
+            clearTimeout(timer);
+        };
     }, []);
 
     const close = () => dialogRef.current.close();
