@@ -157,13 +157,23 @@ const AuthPage = ({ role }) => {
                                 required
                             />
 
+                            <Dropdown
+                                label="Qyteti"
+                                icon={MapPin}
+                                options={CITIES}
+                                value={city}
+                                onChange={(e) => setCity(e.target.value)}
+                                placeholder="Zgjidh qytetin"
+                                required
+                            />
+
                             {role === 'customer' && (
                                 <Input
                                     label="Adresa"
                                     icon={MapPin}
                                     value={address}
                                     onChange={(e) => setAddress(e.target.value)}
-                                    placeholder="P.sh. Rruga Qemal Stafa, Tiranë"
+                                    placeholder="P.sh. Rruga Qemal Stafa 12"
                                     required
                                 />
                             )}
@@ -180,16 +190,6 @@ const AuthPage = ({ role }) => {
                                         value={category}
                                         onChange={(e) => setCategory(e.target.value)}
                                         placeholder="Zgjidh kategorinë"
-                                        required
-                                    />
-
-                                    <Dropdown
-                                        label="Qyteti"
-                                        icon={MapPin}
-                                        options={CITIES}
-                                        value={city}
-                                        onChange={(e) => setCity(e.target.value)}
-                                        placeholder="Zgjidh qytetin"
                                         required
                                     />
 
