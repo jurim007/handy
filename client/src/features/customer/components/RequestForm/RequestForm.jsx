@@ -3,12 +3,12 @@ import { useState } from 'react';
 import { CalendarDays, Clock } from 'lucide-react';
 import { HOURS } from '../../../../constants/hours';
 import { postJson } from '../../../../lib/api';
+import { todayInAlbania } from '../../../../lib/today';
 import Button from '../../../../components/ui/Button/Button';
 import Dropdown from '../../../../components/ui/Dropdown/Dropdown';
 import Input from '../../../../components/ui/Input/Input';
 import Label from '../../../../components/ui/Label/Label';
 
-const today = () => new Date().toISOString().slice(0, 10); // "2027-01-03"
 
 const RequestForm = ({ providerId }) => {
     const [description, setDescription] = useState('');
@@ -67,7 +67,7 @@ const RequestForm = ({ providerId }) => {
                     icon={CalendarDays}
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
-                    min={today()}
+                    min={todayInAlbania()}
                     required
                 />
                 <Dropdown
