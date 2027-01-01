@@ -1,7 +1,7 @@
 // features/customer/pages/Profile/Profile.jsx
 import './Profile.css';
 import { useState } from 'react';
-import { MapPin, User } from 'lucide-react';
+import { CircleCheck, House, MapPin, User } from 'lucide-react';
 import { CITIES } from '../../../../constants/cities';
 import { patchJson } from '../../../../lib/api';
 import { useAuth } from '../../../auth/useAuth';
@@ -34,60 +34,78 @@ const Profile = () => {
     };
 
     return (
-        <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 pb-10 sm:px-6">
-            <h1 className="mb-2 text-3xl font-bold tracking-tight md:text-4xl">Profili im</h1>
-
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 pb-10 sm:px-6 md:gap-6 lg:px-10">
             <AccountCard />
 
             <form
                 onSubmit={handleSubmit}
                 onChange={() => setStatus('idle')}
-                className="flex flex-col gap-4 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm md:p-6"
+                className="grid gap-5 rounded-3xl bg-white p-4 shadow-sm md:p-6 lg:grid-cols-[1fr_2fr] lg:gap-14 lg:p-10"
             >
-                <h2 className="text-lg font-bold">Të dhënat e mia</h2>
-
-                <Input
-                    label="Emri i plotë"
-                    icon={User}
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    required
-                />
-
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    <Dropdown
-                        label="Qyteti"
-                        icon={MapPin}
-                        options={CITIES}
-                        value={city}
-                        onChange={(e) => setCity(e.target.value)}
-                        placeholder="Zgjidh qytetin"
-                        required
-                    />
-                    <Input
-                        label="Adresa"
-                        icon={MapPin}
-                        value={address}
-                        onChange={(e) => setAddress(e.target.value)}
-                        placeholder="P.sh. Rruga Qemal Stafa 12"
-                        required
-                    />
+                <div>
+                    <h2 className="text-xl font-bold lg:text-2xl">Të dhënat e mia</h2>
+                    <p className="mt-1 text-sm text-(--color-muted) lg:mt-2 lg:text-base">
+                        Adresa e re përdoret vetëm për kërkesat që dërgon nga tani e tutje.
+                    </p>
                 </div>
 
-                <p className="text-sm text-(--color-muted)">
-                    Adresa e re përdoret vetëm për kërkesat që dërgon nga tani e tutje.
-                </p>
+                <div className="flex min-w-0 flex-col gap-4 lg:gap-5">
+                    <Input
+                        label="Emri i plotë"
+                        icon={User}
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        autoComplete="name"
+                        required
+                    />
 
-                {error && <p className="text-sm text-red-500">{error}</p>}
-                {status === 'saved' && (
-                    <p role="status" className="text-sm font-medium text-green-700">
-                        Ndryshimet u ruajtën.
-                    </p>
-                )}
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                        <Dropdown
+                            label="Qyteti"
+                            icon={MapPin}
+                            options={CITIES}
+                            value={city}
+                            onChange={(e) => setCity(e.target.value)}
+                            placeholder="Zgjidh qytetin"
+                            required
+                        />
+                        <Input
+                            label="Adresa"
+                            icon={House}
+                            value={address}
+                            onChange={(e) => setAddress(e.target.value)}
+                            placeholder="P.sh. Rruga Qemal Stafa 12"
+                            autoComplete="street-address"
+                            required
+                        />
+                    </div>
 
-                <Button type="submit" disabled={status === 'saving'} className="md:w-fit md:px-8">
-                    {status === 'saving' ? 'Duke ruajtur...' : 'Ruaj ndryshimet'}
-                </Button>
+                    {error && (
+                        <p
+                            role="alert"
+                            className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600"
+                        >
+                            {error}
+                        </p>
+                    )}
+                    {status === 'saved' && (
+                        <p
+                            role="status"
+                            className="flex items-center gap-2 rounded-xl bg-green-50 px-4 py-3 text-sm font-semibold text-green-700"
+                        >
+                            <CircleCheck size={18} aria-hidden="true" />
+                            Ndryshimet u ruajtën.
+                        </p>
+                    )}
+
+                    <Button
+                        type="submit"
+                        disabled={status === 'saving'}
+                        className="rounded-full! py-3 md:w-fit md:px-10"
+                    >
+                        {status === 'saving' ? 'Duke ruajtur...' : 'Ruaj ndryshimet'}
+                    </Button>
+                </div>
             </form>
         </div>
     );

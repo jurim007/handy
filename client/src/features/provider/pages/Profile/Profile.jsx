@@ -16,8 +16,6 @@ const Profile = () => {
 
     return (
         <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 pb-10 sm:px-6">
-            <h1 className="mb-2 text-3xl font-bold tracking-tight md:text-4xl">Profili im</h1>
-
             <AccountCard />
 
             {!provider && !error && (

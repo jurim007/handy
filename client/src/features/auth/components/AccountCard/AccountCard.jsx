@@ -2,9 +2,10 @@
 import { useState } from 'react';
 import { LogOut } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import Customer from '../../../../assets/images/customer.webp';
+import Worker from '../../../../assets/images/provider.webp';
+import PageBanner from '../../../../components/layout/PageBanner/PageBanner';
 import { useAuth } from '../../useAuth';
-import Button from '../../../../components/ui/Button/Button';
-import ProfilePhoto from '../../../../components/ui/ProfilePhoto/ProfilePhoto';
 
 const AccountCard = () => {
     const { user, logout } = useAuth();
@@ -24,27 +25,30 @@ const AccountCard = () => {
     };
 
     return (
-        <section className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm md:p-6">
-            <div className="flex items-center gap-4">
-                <ProfilePhoto name={user.name} className="h-16 w-16 rounded-full" />
+        <div>
+            <PageBanner
+                title={user.name}
+                text={user.phone}
+                image={user.role === 'provider' ? Worker : Customer}
+            />
 
-                <div className="min-w-0 flex-1">
-                    <h2 className="truncate text-lg font-bold">{user.name}</h2>
-                    <p className="text-sm text-(--color-muted)">{user.phone}</p>
-                </div>
-
-                <Button
-                    variant="outline"
+            <div className="relative -mt-6 flex flex-wrap items-center gap-3 px-5 md:px-10 lg:px-14">
+                <button
+                    type="button"
                     onClick={handleLogout}
-                    className="flex shrink-0 items-center gap-2"
+                    className="flex items-center gap-2 rounded-2xl bg-white px-5 py-3 font-semibold shadow-md transition-colors hover:bg-orange-50 hover:text-orange-700 focus-visible:outline-3 focus-visible:outline-orange-500"
                 >
-                    <LogOut size={18} aria-hidden="true" />
-                    Dil
-                </Button>
-            </div>
+                    <LogOut size={18} className="text-orange-500" aria-hidden="true" />
+                    Dil nga llogaria
+                </button>
 
-            {error && <p className="mt-3 text-sm text-red-500">{error}</p>}
-        </section>
+                {error && (
+                    <p role="alert" className="rounded-xl bg-red-50 px-4 py-2 text-sm text-red-600">
+                        {error}
+                    </p>
+                )}
+            </div>
+        </div>
     );
 };
 
