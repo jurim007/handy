@@ -3,7 +3,7 @@ import { Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { CATEGORIES } from '../../../../constants/categories';
 import { REQUEST_STATUS } from '../../../../constants/requestStatus';
-import { formatDate } from '../../../../lib/formatDate';
+import DateLeaf from '../../../../components/ui/DateLeaf/DateLeaf';
 import Stars from '../../../../components/ui/Stars/Stars';
 import CancelRequest from '../CancelRequest/CancelRequest';
 import RequestProgress from '../RequestProgress/RequestProgress';
@@ -20,7 +20,6 @@ const RequestCard = ({ request, onCancelled, onReviewed }) => {
     const phone = provider?.user?.phone;
     const canCancel = status === 'pending' || status === 'accepted';
     const isStopped = status === 'rejected' || status === 'cancelled';
-    const [day, month, year] = formatDate(date).split(' ');
 
     return (
         <article className="flex flex-col gap-4 rounded-3xl bg-white p-4 shadow-sm md:p-5">
@@ -38,16 +37,7 @@ const RequestCard = ({ request, onCancelled, onReviewed }) => {
                     )}
                 </div>
 
-                <div className="w-18 shrink-0 overflow-hidden rounded-2xl bg-orange-50 text-center">
-                    <p className="bg-orange-500 py-0.5 text-xs font-semibold text-white">
-                        <span className="sr-only">{day} </span>
-                        {month} {year}
-                    </p>
-                    <p aria-hidden="true" className="pt-0.5 text-2xl leading-tight font-bold">
-                        {day}
-                    </p>
-                    <p className="pb-1 text-xs font-semibold text-(--color-muted)">{time}</p>
-                </div>
+                <DateLeaf date={date} time={time} />
             </div>
 
             <p className="text-sm wrap-break-word">{description}</p>
