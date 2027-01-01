@@ -1,6 +1,6 @@
 // features/provider/components/ProfileForm/ProfileForm.jsx
 import { useState } from 'react';
-import { Banknote, CalendarDays, Clock, FileText, LayoutGrid, MapPin, User } from 'lucide-react';
+import { Banknote, Briefcase, CalendarDays, Clock, FileText, LayoutGrid, MapPin, User } from 'lucide-react';
 import { CATEGORIES } from '../../../../constants/categories';
 import { CITIES } from '../../../../constants/cities';
 import { HOURS } from '../../../../constants/hours';
@@ -34,6 +34,7 @@ const ProfileForm = ({ provider }) => {
         category: provider.category,
         city: provider.city ?? '',
         price: provider.price ?? '',
+        experienceYears: provider.experienceYears ?? '',
         about: provider.about ?? '',
         services: provider.services,
         workdays: provider.workdays,
@@ -145,6 +146,16 @@ const ProfileForm = ({ provider }) => {
                                 required
                             />
                         </div>
+                        <Input
+                            label="Vite përvojë"
+                            type="number"
+                            min="0"
+                            max="60"
+                            icon={Briefcase}
+                            value={form.experienceYears}
+                            onChange={(e) => setField('experienceYears', e.target.value)}
+                            placeholder="P.sh. 5 (jo e detyrueshme)"
+                        />
                     </Section>
 
                     <Section icon={CalendarDays} title="Orari i punës">

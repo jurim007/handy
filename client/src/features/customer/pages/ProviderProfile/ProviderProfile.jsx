@@ -121,7 +121,12 @@ const ProviderProfile = () => {
                     <Stat value="I ri" label="pa vlerësime" />
                 )}
                 <Stat value={price} label="L/orë" />
-                {experienceYears > 0 && <Stat value={experienceYears} label="vjet përvojë" />}
+                {experienceYears > 0 && (
+                    <Stat
+                        value={experienceYears}
+                        label={experienceYears === 1 ? 'vit përvojë' : 'vjet përvojë'}
+                    />
+                )}
             </ul>
 
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_25rem] lg:gap-6">
