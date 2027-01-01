@@ -1,7 +1,9 @@
 // components/ui/ProfilePhoto/ProfilePhoto.jsx
+import { photoUrl } from '../../../lib/api';
+
 const ProfilePhoto = ({ photo, name, className = '' }) => {
     if (photo) {
-        return <img src={photo} alt={name} className={`shrink-0 object-cover ${className}`} />;
+        return <img src={photoUrl(photo)} alt={name} className={`shrink-0 object-cover ${className}`} />;
     }
 
     const initials = name

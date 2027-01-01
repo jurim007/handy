@@ -26,7 +26,7 @@ const Section = ({ icon: Icon, title, children }) => (
     </section>
 );
 
-const ProfileForm = ({ provider }) => {
+const ProfileForm = ({ provider, onSaved }) => {
     const { user, updateUser } = useAuth();
 
     const [form, setForm] = useState({
@@ -65,6 +65,7 @@ const ProfileForm = ({ provider }) => {
         try {
             const saved = await patchJson('/providers/me', form);
             updateUser({ ...user, name: saved.name });
+            onSaved(saved);
             setStatus('saved');
         } catch (err) {
             setError(err.message);

@@ -1,5 +1,6 @@
 // Online, the server that sends this app also answers the API, so no domain is needed
-const API_URL = import.meta.env.DEV ? 'http://localhost:3000/api' : '/api';
+const SERVER_URL = import.meta.env.DEV ? 'http://localhost:3000' : '';
+const API_URL = `${SERVER_URL}/api`;
 
 const request = async (path, options) => {
     const res = await fetch(`${API_URL}${path}`, { credentials: 'include', ...options }).catch(
@@ -26,3 +27,11 @@ const sendJson = (method, path, body) =>
 export const postJson = (path, body) => sendJson('POST', path, body);
 
 export const patchJson = (path, body) => sendJson('PATCH', path, body);
+
+export const deleteJson = (path) => request(path, { method: 'DELETE' });
+
+export const putPhoto = (path, photo) =>
+    request(path, { method: 'PUT', headers: { 'Content-Type': 'image/jpeg' }, body: photo });
+
+// Uploaded photos come from the server, and the sample ones are files of the app
+export const photoUrl = (photo) => (photo.startsWith('/api/') ? SERVER_URL + photo : photo);
