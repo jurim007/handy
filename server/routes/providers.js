@@ -2,6 +2,7 @@
 import express from 'express';
 import mongoose from 'mongoose';
 import { CATEGORY_IDS } from '../data/categories.js';
+import Photo from '../models/Photo.js';
 import Provider from '../models/Provider.js';
 import Request from '../models/Request.js';
 import User from '../models/User.js';
@@ -13,6 +14,13 @@ const MAX_SERVICES = 10;
 const MAX_EXPERIENCE = 60;
 const DAYS = ['Hën', 'Mar', 'Mër', 'Enj', 'Pre', 'Sht', 'Die'];
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+// The browser shrinks photos to about 40 KB, so anything much bigger is refused
+const readPhoto = express.raw({ type: 'image/jpeg', limit: '300kb' });
+
+// Every JPEG file starts with these three bytes
+const isJpeg = (data) =>
+    Buffer.isBuffer(data) && data.subarray(0, 3).equals(Buffer.from([0xff, 0xd8, 0xff]));
 
 // Returns '' for anything that is not text, so the checks below refuse it
 const cleanText = (value) => (typeof value === 'string' ? value.trim() : '');
@@ -99,6 +107,54 @@ router.patch('/me', requireAuth, async (req, res) => {
     await User.updateOne({ _id: req.auth.id }, { name });
 
     res.json(provider);
+});
+
+router.put('/me/photo', requireAuth, readPhoto, async (req, res) => {
+    if (!isJpeg(req.body)) {
+        return res.status(400).json({ message: 'Skedari nuk është foto.' });
+    }
+
+    const provider = await Provider.findOne({ user: req.auth.id });
+    if (!provider) {
+        return res.status(404).json({ message: 'Profili nuk u gjet.' });
+    }
+
+    await Photo.updateOne({ provider: provider.id }, { data: req.body }, { upsert: true });
+
+    // Browsers keep photos for a long time, so a new photo needs a new address
+    provider.photo = `/api/providers/${provider.id}/photo?v=${Date.now()}`;
+    await provider.save();
+
+    res.json(provider);
+});
+
+router.delete('/me/photo', requireAuth, async (req, res) => {
+    const provider = await Provider.findOne({ user: req.auth.id });
+    if (!provider) {
+        return res.status(404).json({ message: 'Profili nuk u gjet.' });
+    }
+
+    provider.photo = undefined;
+    await provider.save();
+    await Photo.deleteOne({ provider: provider.id });
+
+    res.json(provider);
+});
+
+router.get('/:id/photo', async (req, res) => {
+    const photo =
+        mongoose.isValidObjectId(req.params.id) &&
+        (await Photo.findOne({ provider: req.params.id }));
+    if (!photo) {
+        return res.status(404).json({ message: 'Fotoja nuk u gjet.' });
+    }
+
+    res.set({
+        'Content-Type': 'image/jpeg',
+        'Cache-Control': 'public, max-age=31536000, immutable',
+        'X-Content-Type-Options': 'nosniff',
+    });
+    res.send(photo.data);
 });
 
 router.get('/:id', async (req, res) => {
