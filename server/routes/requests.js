@@ -9,9 +9,20 @@ import requireAuth from '../middleware/requireAuth.js';
 const router = express.Router();
 
 const DATE_TIME = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/;
+const WEEKDAYS = ['Die', 'Hën', 'Mar', 'Mër', 'Enj', 'Pre', 'Sht']; // getUTCDay() starts on Sunday
 
 // The Swedish format gives "2027-01-03 10:00:00", which can be compared as text
 const nowInAlbania = () => new Date().toLocaleString('sv-SE', { timeZone: 'Europe/Tirane' });
+
+const worksAt = ({ workdays, startTime, endTime }, date, time) => {
+    const weekday = WEEKDAYS[new Date(date).getUTCDay()];
+    const isWorkingHour =
+        startTime < endTime
+            ? time >= startTime && time < endTime
+            : time >= startTime || time < endTime; // works past midnight
+
+    return workdays.includes(weekday) && isWorkingHour;
+};
 
 // Phone numbers are shared only while a request is accepted
 const forCustomer = (request) => {
@@ -53,6 +64,9 @@ router.post('/', requireAuth, async (req, res) => {
     }
     if (!provider.available) {
         return res.status(409).json({ message: 'Ky ofrues nuk merr kërkesa tani.' });
+    }
+    if (!worksAt(provider, date, time)) {
+        return res.status(409).json({ message: 'Punëtori nuk punon në këtë ditë ose orë.' });
     }
 
     const customer = await User.findById(req.auth.id);
