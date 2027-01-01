@@ -59,9 +59,9 @@ const ServicesInput = ({ value, onChange }) => {
                     maxLength={40}
                     disabled={isFull}
                     placeholder={isFull ? 'Ke arritur 10 shërbime' : 'P.sh. Riparim rrjedhjesh'}
-                    className="min-w-0 flex-1 rounded-full border border-gray-300 px-4 py-2 text-sm focus:border-orange-400 focus:outline-none"
+                    className="min-w-0 flex-1 rounded-full border border-gray-200 px-4 py-2 text-sm focus:border-orange-400 focus:ring-2 focus:ring-orange-400/20 focus:outline-none"
                 />
-                <Button variant="soft" onClick={addService} disabled={isFull} className="text-sm">
+                <Button variant="soft" onClick={addService} disabled={isFull} className="rounded-full! px-5! text-sm">
                     Shto
                 </Button>
             </div>

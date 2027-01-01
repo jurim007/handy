@@ -15,7 +15,7 @@ const Profile = () => {
     }, []);
 
     return (
-        <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 pb-10 sm:px-6">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 pb-10 sm:px-6 md:gap-6 lg:px-10">
             <AccountCard />
 
             {!provider && !error && (
@@ -23,7 +23,7 @@ const Profile = () => {
             )}
 
             {error && (
-                <p className="rounded-2xl border border-dashed border-gray-300 bg-white/70 p-8 text-center text-(--color-muted)">
+                <p className="rounded-2xl border border-dashed border-gray-300 bg-white p-8 text-center text-(--color-muted)">
                     {error}
                 </p>
             )}
