@@ -25,7 +25,7 @@ const FinishRequest = ({ requestId, onFinished }) => {
             <Button
                 variant="outline"
                 onClick={() => setConfirming(true)}
-                className="mt-2 w-full text-sm md:w-fit"
+                className="w-full rounded-full! py-3 text-sm"
             >
                 Shëno si të përfunduar
             </Button>
@@ -33,7 +33,7 @@ const FinishRequest = ({ requestId, onFinished }) => {
     }
 
     return (
-        <div className="mt-3">
+        <div className="rounded-xl bg-orange-50 p-3">
             <p className="text-sm font-medium">A e ke përfunduar këtë punë?</p>
             <div className="mt-2 flex gap-2">
                 <Button onClick={handleFinish} disabled={sending} className="text-sm">
