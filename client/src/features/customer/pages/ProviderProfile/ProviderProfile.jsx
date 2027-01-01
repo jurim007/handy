@@ -3,10 +3,9 @@ import './ProviderProfile.css';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Check, Clock, FileText, MapPin, Send, Star, Wrench } from 'lucide-react';
-import { CATEGORIES } from '../../../../constants/categories';
 import { getJson } from '../../../../lib/api';
+import ProviderHeader from '../../../../components/layout/ProviderHeader/ProviderHeader';
 import Button from '../../../../components/ui/Button/Button.jsx';
-import ProfilePhoto from '../../../../components/ui/ProfilePhoto/ProfilePhoto';
 import RequestForm from '../../components/RequestForm/RequestForm.jsx';
 import InfoCard from '../../components/InfoCard/InfoCard.jsx';
 import ReviewList from '../../components/ReviewList/ReviewList';
@@ -66,41 +65,13 @@ const ProviderProfile = () => {
         );
     }
 
-    const { name, city, price, rating, ratingCount, experienceYears, available, photo } = provider;
-    const categoryInfo = CATEGORIES.find((c) => c.id === provider.category);
+    const { price, rating, ratingCount, experienceYears, available } = provider;
 
     return (
         <div className="mx-auto w-full max-w-7xl px-4 pb-10 sm:px-6 lg:px-10">
             <BackLink />
 
-            <section className="flex items-center gap-4 rounded-3xl bg-[#1b3350] p-5 pb-14 text-white shadow-lg md:gap-8 md:p-10 md:pb-18">
-                <ProfilePhoto
-                    photo={photo}
-                    name={name}
-                    className="h-26 w-26 rounded-3xl bg-orange-100! ring-4 ring-[#ffb03b] md:h-44 md:w-44"
-                />
-
-                <div className="min-w-0 flex-1">
-                    <p className="font-semibold text-[#ffb03b] md:text-xl">{categoryInfo.name}</p>
-                    <h1 className="text-2xl leading-tight font-bold wrap-break-word md:text-5xl">
-                        {name}
-                    </h1>
-                    <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-white/80 md:mt-3 md:text-lg">
-                        {city && (
-                            <span className="flex items-center gap-1">
-                                <MapPin size={16} aria-hidden="true" />
-                                {city}
-                            </span>
-                        )}
-                        <span className="flex items-center gap-1.5">
-                            <span
-                                className={`h-2 w-2 rounded-full ${available ? 'bg-green-400' : 'bg-gray-400'}`}
-                            />
-                            {available ? 'I disponueshëm' : 'I zënë'}
-                        </span>
-                    </div>
-                </div>
-            </section>
+            <ProviderHeader provider={provider} />
 
             <ul className="relative -mt-9 mb-5 flex gap-2 px-3 md:-mt-10 md:mb-6 md:gap-4 md:px-10">
                 {rating > 0 ? (
