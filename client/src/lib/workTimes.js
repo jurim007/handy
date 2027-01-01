@@ -2,7 +2,7 @@ import { HOURS } from '../constants/hours';
 import { todayInAlbania } from './today';
 
 const WEEKDAYS = ['Die', 'Hën', 'Mar', 'Mër', 'Enj', 'Pre', 'Sht']; // getUTCDay() starts on Sunday
-const DAYS_AHEAD = 30;
+const DAYS_AHEAD = 60;
 
 // The hours a provider works on a date, without the ones that have already passed today
 export const getWorkHours = ({ startTime, endTime }, date) => {
@@ -17,15 +17,15 @@ export const getWorkHours = ({ startTime, endTime }, date) => {
     });
 };
 
-// The next dates when a provider works, for example { date: "2027-01-08", weekday: "Pre" }
+// The next dates when a provider works, for example ["2027-01-08", "2027-01-09"]
 export const getWorkDates = (provider) => {
     const [year, month, day] = todayInAlbania().split('-').map(Number);
 
-    return Array.from({ length: DAYS_AHEAD }, (_, index) => {
-        const next = new Date(Date.UTC(year, month - 1, day + index));
-        return { date: next.toISOString().slice(0, 10), weekday: WEEKDAYS[next.getUTCDay()] };
-    }).filter(
-        ({ date, weekday }) =>
-            provider.workdays.includes(weekday) && getWorkHours(provider, date).length > 0,
+    return Array.from({ length: DAYS_AHEAD }, (_, index) =>
+        new Date(Date.UTC(year, month - 1, day + index)).toISOString().slice(0, 10),
+    ).filter(
+        (date) =>
+            provider.workdays.includes(WEEKDAYS[new Date(date).getUTCDay()]) &&
+            getWorkHours(provider, date).length > 0,
     );
 };

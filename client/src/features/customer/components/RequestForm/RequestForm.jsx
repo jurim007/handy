@@ -1,32 +1,13 @@
 // features/customer/components/RequestForm/RequestForm.jsx
 import { useState } from 'react';
-import { CircleCheck, Send } from 'lucide-react';
+import { CircleCheck, Clock, Send } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { postJson } from '../../../../lib/api';
-import { formatDate } from '../../../../lib/formatDate';
 import { getWorkDates, getWorkHours } from '../../../../lib/workTimes';
 import Button from '../../../../components/ui/Button/Button';
+import Dropdown from '../../../../components/ui/Dropdown/Dropdown';
 import Label from '../../../../components/ui/Label/Label';
-
-// A radio button that looks like a tile
-const Choice = ({ name, checked, onChange, label, className = '', children }) => (
-    <label
-        className={`cursor-pointer rounded-xl text-center transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-1 has-focus-visible:outline-orange-500 ${
-            checked ? 'bg-orange-500 text-white' : 'bg-orange-50 hover:bg-orange-100'
-        } ${className}`}
-    >
-        <input
-            type="radio"
-            name={name}
-            checked={checked}
-            onChange={onChange}
-            aria-label={label}
-            required
-            className="sr-only"
-        />
-        {children}
-    </label>
-);
+import DatePicker from '../DatePicker/DatePicker';
 
 const RequestForm = ({ provider }) => {
     const [description, setDescription] = useState('');
@@ -34,8 +15,6 @@ const RequestForm = ({ provider }) => {
     const [time, setTime] = useState('');
     const [status, setStatus] = useState('idle'); // idle, sending or sent
     const [error, setError] = useState('');
-
-    const dates = getWorkDates(provider);
 
     const chooseDate = (newDate) => {
         setDate(newDate);
@@ -93,49 +72,22 @@ const RequestForm = ({ provider }) => {
                 />
             </div>
 
-            <fieldset className="min-w-0">
-                <legend className="font-semibold text-black">Kur?</legend>
-                <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pt-2 pb-2 [scrollbar-width:none] md:-mx-6 md:px-6 lg:[scrollbar-color:var(--color-orange-300)_transparent] lg:[scrollbar-width:thin]">
-                    {dates.map(({ date: option, weekday }) => {
-                        const [day, month] = formatDate(option).split(' ');
+            <DatePicker
+                label="Cilën ditë?"
+                dates={getWorkDates(provider)}
+                value={date}
+                onChange={chooseDate}
+            />
 
-                        return (
-                            <Choice
-                                key={option}
-                                name="date"
-                                checked={date === option}
-                                onChange={() => chooseDate(option)}
-                                label={`${weekday}, ${formatDate(option)}`}
-                                className="relative w-14 shrink-0 py-2"
-                            >
-                                <span className="block text-xs opacity-80">{weekday}</span>
-                                <span className="block text-xl leading-tight font-bold">{day}</span>
-                                <span className="block text-xs opacity-80">{month}</span>
-                            </Choice>
-                        );
-                    })}
-                </div>
-            </fieldset>
-
-            {date && (
-                <fieldset>
-                    <legend className="font-semibold text-black">Në ç’orë?</legend>
-                    <div className="mt-2 grid grid-cols-4 gap-2">
-                        {getWorkHours(provider, date).map((hour) => (
-                            <Choice
-                                key={hour}
-                                name="time"
-                                checked={time === hour}
-                                onChange={() => setTime(hour)}
-                                label={hour}
-                                className="relative py-2 text-sm font-semibold"
-                            >
-                                {hour}
-                            </Choice>
-                        ))}
-                    </div>
-                </fieldset>
-            )}
+            <Dropdown
+                label="Në ç’orë?"
+                icon={Clock}
+                options={getWorkHours(provider, date)}
+                value={time}
+                onChange={(e) => setTime(e.target.value)}
+                placeholder="Zgjidh orën"
+                required
+            />
 
             {error && (
                 <p
