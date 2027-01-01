@@ -16,16 +16,17 @@ function WorkdaysPicker({ label, value, onChange }) {
   return (
     <div>
       {label && <Label>{label}</Label>}
-      <div className="flex flex-wrap gap-2">
+      <div role="group" aria-label={label} className="mt-1 grid grid-cols-7 gap-1">
         {DAYS.map((day) => (
           <button
             key={day}
             type="button"
             onClick={() => toggleDay(day)}
-            className={`px-3 py-1.5 rounded-full text-sm transition-colors ${
+            aria-pressed={value.includes(day)}
+            className={`rounded-xl py-2.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-orange-500 min-[360px]:text-sm ${
               value.includes(day)
                 ? "bg-orange-500 text-white"
-                : "bg-gray-100 text-gray-700"
+                : "bg-orange-50 hover:bg-orange-100"
             }`}
           >
             {day}
