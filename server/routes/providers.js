@@ -10,6 +10,7 @@ import requireAuth from '../middleware/requireAuth.js';
 const router = express.Router();
 
 const MAX_SERVICES = 10;
+const MAX_EXPERIENCE = 60;
 const DAYS = ['Hën', 'Mar', 'Mër', 'Enj', 'Pre', 'Sht', 'Die'];
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 
@@ -36,6 +37,10 @@ router.patch('/me', requireAuth, async (req, res) => {
     const city = cleanText(req.body.city);
     const about = cleanText(req.body.about);
     const price = Number(req.body.price);
+    // Optional, so an empty field removes the saved years
+    const experienceYears = ['', null, undefined].includes(req.body.experienceYears)
+        ? undefined
+        : Number(req.body.experienceYears);
     const services = Array.isArray(req.body.services)
         ? req.body.services.map(cleanText).filter(Boolean)
         : [];
@@ -57,6 +62,14 @@ router.patch('/me', requireAuth, async (req, res) => {
     if (about.length > 300) {
         return res.status(400).json({ message: 'Përshkrimi është shumë i gjatë.' });
     }
+    if (
+        experienceYears !== undefined &&
+        (!Number.isInteger(experienceYears) ||
+            experienceYears < 0 ||
+            experienceYears > MAX_EXPERIENCE)
+    ) {
+        return res.status(400).json({ message: `Vitet e përvojës duhet të jenë nga 0 deri në ${MAX_EXPERIENCE}.` });
+    }
     if (services.length > MAX_SERVICES) {
         return res.status(400).json({ message: `Mund të shtosh deri në ${MAX_SERVICES} shërbime.` });
     }
@@ -72,6 +85,7 @@ router.patch('/me', requireAuth, async (req, res) => {
         city,
         serviceArea: [city],
         price,
+        experienceYears,
         workdays,
         startTime,
         endTime,
