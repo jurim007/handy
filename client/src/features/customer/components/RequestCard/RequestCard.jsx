@@ -1,5 +1,5 @@
 // features/customer/components/RequestCard/RequestCard.jsx
-import { Phone } from 'lucide-react';
+import { Lightbulb, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { CATEGORIES } from '../../../../constants/categories';
 import { REQUEST_STATUS } from '../../../../constants/requestStatus';
@@ -64,6 +64,20 @@ const RequestCard = ({ request, onCancelled, onReviewed }) => {
                     <Stars rating={review.rating} />
                     {review.comment && <p className="mt-1 wrap-break-word">{review.comment}</p>}
                 </div>
+            )}
+
+            {status === 'accepted' && phone && (
+                <p className="flex items-start gap-3 rounded-xl bg-orange-50 p-3 text-sm">
+                    <Lightbulb
+                        size={22}
+                        className="shrink-0 text-orange-500"
+                        aria-hidden="true"
+                    />
+                    <span>
+                        <strong>Këshillë:</strong> Telefono punëtorin dhe bini dakord për çmimin dhe
+                        punën para se të fillojë.
+                    </span>
+                </p>
             )}
 
             {canCancel && (
